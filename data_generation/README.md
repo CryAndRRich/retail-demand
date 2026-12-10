@@ -1,8 +1,8 @@
 # data_generation
 
-## Products (Member 2)
+## Products 
 
-**Objective.** Split the real daily `Sales` of every store into 6 product categories (in € and in units) and add a promotion discount. This is the base table for the stock simulation (Member 3).
+**Objective.** Split the real daily `Sales` of every store into 6 product categories (in € and in units) and add a promotion discount. This is the base table for the stock simulation.
 
 **Code and output**
 
@@ -57,8 +57,8 @@ All within 0.005 of the table. In the plots, skin care swings between 0.22 (wint
 
 ### Decisions and limits
 
-- **54 open days with Sales = 0** keep `open = 1` and all values 0 (they are real rows in Kaggle; Member 5 treats them as a data problem).
+- **54 open days with Sales = 0** keep `open = 1` and all values 0 .
 - **11,184 closed days have `Promo = 1`** in `train.csv`. We keep `promo` as it is, so these rows have a discount but no sales.
-- Weekly plots look jagged because Sundays are closed and 180 stores have no records from 2014-07 to 2014-12. This comes from the Kaggle data, not from our split.
+- Weekly plots look jagged because Sundays are closed and 180 stores have no records from 2014-07 to 2014-12. 
 - `date` is stored as text `YYYY-MM-DD` (same as the raw file). Convert it with `pd.to_datetime` when merging with the weather.
 - The split is synthetic: there is no real category information in Rossmann. Seasonal amplitudes are assumptions, not estimated from data.
