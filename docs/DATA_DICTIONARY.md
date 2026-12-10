@@ -1,8 +1,5 @@
 # Data Dictionary
-
-Synthetic columns. Rows for Member 1 (weather) and Member 3 (supply chain, merge) are added by them. Member 2 does the final completeness check at the end.
-
-## category_master.csv (Member 2) - one row per category, 6 rows
+## category_master.csv 
 
 | Column | Type | Unit | Valid range | How it is generated |
 |:---|:---|:---|:---|:---|
@@ -15,7 +12,7 @@ Synthetic columns. Rows for Member 1 (weather) and Member 3 (supply chain, merge
 | promo_sensitivity | text | - | low / medium / high | Fixed table |
 | lead_time_mean_days | int | days | 2 - 6 | Fixed table |
 
-## sales_category_daily.parquet (Member 2) - one row per store x date x category, 6,103,254 rows
+## sales_category_daily.parquet - one row per store x date x category, 6,103,254 rows
 
 | Column | Type | Unit | Valid range | How it is generated |
 |:---|:---|:---|:---|:---|
