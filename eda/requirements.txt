@@ -1,0 +1,11 @@
+# EDA + realism check (Member 4). Please merge into the top-level requirements.txt.
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.9
+statsmodels>=0.14
+pyarrow>=15
+# notebook + tests
+nbformat>=5.9
+nbconvert>=7.0
+ipykernel>=6.29
+pytest>=8.0

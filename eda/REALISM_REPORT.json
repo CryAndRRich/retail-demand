@@ -1,0 +1,814 @@
+{
+  "meta": {
+    "generated_at": "2026-11-10 11:33",
+    "command": "python -m eda.run_eda ",
+    "mock": false,
+    "mock_info": {},
+    "sample_stores": null,
+    "reference_source": "–",
+    "upstream_files_found": [],
+    "raw_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/raw",
+    "synthetic_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/synthetic",
+    "processed_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/processed",
+    "figures_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/eda/figures",
+    "report_path": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/eda/REALISM_REPORT.md"
+  },
+  "summary": [],
+  "checks": [],
+  "data_quality": [
+    {
+      "dataset": "store.csv",
+      "dimension": "completeness",
+      "check": "missing `competition_distance`",
+      "rows_affected": 3,
+      "total_rows": 1115,
+      "pct": 0.2691,
+      "status": "WARN",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "completeness",
+      "check": "missing `competition_open_since_month`",
+      "rows_affected": 354,
+      "total_rows": 1115,
+      "pct": 31.7489,
+      "status": "WARN",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "completeness",
+      "check": "missing `competition_open_since_year`",
+      "rows_affected": 354,
+      "total_rows": 1115,
+      "pct": 31.7489,
+      "status": "WARN",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "completeness",
+      "check": "missing `promo2_since_week`",
+      "rows_affected": 544,
+      "total_rows": 1115,
+      "pct": 48.7892,
+      "status": "INFO",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "completeness",
+      "check": "missing `promo2_since_year`",
+      "rows_affected": 544,
+      "total_rows": 1115,
+      "pct": 48.7892,
+      "status": "INFO",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "completeness",
+      "check": "missing `promo_interval`",
+      "rows_affected": 544,
+      "total_rows": 1115,
+      "pct": 48.7892,
+      "status": "INFO",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "uniqueness",
+      "check": "duplicate `store`",
+      "rows_affected": 0,
+      "total_rows": 1115,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "consistency",
+      "check": "Promo2 fields empty when promo2 = 0 (expected, not an error)",
+      "rows_affected": 544,
+      "total_rows": 1115,
+      "pct": 48.7892,
+      "status": "INFO",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "consistency",
+      "check": "Promo2 = 1 but Promo2 fields empty",
+      "rows_affected": 0,
+      "total_rows": 1115,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "validity",
+      "check": "competition_open_since_year < 1990",
+      "rows_affected": 2,
+      "total_rows": 1115,
+      "pct": 0.1794,
+      "status": "WARN",
+      "detail": "1961, 1900"
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "consistency",
+      "check": "'Sept' instead of 'Sep' in promo_interval",
+      "rows_affected": 106,
+      "total_rows": 1115,
+      "pct": 9.5067,
+      "status": "WARN",
+      "detail": ""
+    },
+    {
+      "dataset": "store.csv",
+      "dimension": "validity",
+      "check": "competition_distance <= 0",
+      "rows_affected": 0,
+      "total_rows": 1115,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "store_states.csv",
+      "dimension": "uniqueness",
+      "check": "duplicate `store`",
+      "rows_affected": 0,
+      "total_rows": 1115,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "store_states.csv",
+      "dimension": "integrity",
+      "check": "stores in store.csv without a state",
+      "rows_affected": 0,
+      "total_rows": 1115,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "store_states.csv",
+      "dimension": "validity",
+      "check": "number of state codes (expected 12)",
+      "rows_affected": 12,
+      "total_rows": 12,
+      "pct": 100.0,
+      "status": "PASS",
+      "detail": "BE, BW, BY, HB,NI, HE, HH, NW, RP, SH, SN, ST, TH"
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "uniqueness",
+      "check": "duplicate (store, date)",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "integrity",
+      "check": "store not in store.csv",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "integrity",
+      "check": "store not in store_states.csv",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "validity",
+      "check": "unparseable date",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "consistency",
+      "check": "day_of_week does not match date",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "validity",
+      "check": "open not in {0, 1}",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "validity",
+      "check": "state_holiday not in {0, a, b, c}",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": "raw CSV mixes numeric 0 and text '0'; read as text here"
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "validity",
+      "check": "negative sales",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "validity",
+      "check": "negative customers",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "consistency",
+      "check": "closed (open = 0) but sales > 0",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "consistency",
+      "check": "closed days with sales = 0 (not real demand)",
+      "rows_affected": 172817,
+      "total_rows": 1017209,
+      "pct": 16.9893,
+      "status": "INFO",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "accuracy",
+      "check": "open (open = 1) but sales = 0",
+      "rows_affected": 54,
+      "total_rows": 1017209,
+      "pct": 0.0053,
+      "status": "WARN",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "consistency",
+      "check": "sales > 0 but customers = 0",
+      "rows_affected": 0,
+      "total_rows": 1017209,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "completeness",
+      "check": "stores with missing dates (timeliness/continuity)",
+      "rows_affected": 181,
+      "total_rows": 1115,
+      "pct": 16.2332,
+      "status": "WARN",
+      "detail": "2014-07-01..2014-12-31: 180 stores; 2013-01-01..2013-01-01: 1 stores"
+    },
+    {
+      "dataset": "train.csv",
+      "dimension": "completeness",
+      "check": "missing store-days in total",
+      "rows_affected": 33121,
+      "total_rows": 1050330,
+      "pct": 3.1534,
+      "status": "WARN",
+      "detail": ""
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "completeness",
+      "check": "missing `open`",
+      "rows_affected": 11,
+      "total_rows": 41088,
+      "pct": 0.0268,
+      "status": "WARN",
+      "detail": "stores: [622]"
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "uniqueness",
+      "check": "duplicate (store, date)",
+      "rows_affected": 0,
+      "total_rows": 41088,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "integrity",
+      "check": "store not in store.csv",
+      "rows_affected": 0,
+      "total_rows": 41088,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "integrity",
+      "check": "store not in store_states.csv",
+      "rows_affected": 0,
+      "total_rows": 41088,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "validity",
+      "check": "unparseable date",
+      "rows_affected": 0,
+      "total_rows": 41088,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "consistency",
+      "check": "day_of_week does not match date",
+      "rows_affected": 0,
+      "total_rows": 41088,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "validity",
+      "check": "open not in {0, 1}",
+      "rows_affected": 0,
+      "total_rows": 41088,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "dataset": "test.csv",
+      "dimension": "validity",
+      "check": "state_holiday not in {0, a, b, c}",
+      "rows_affected": 0,
+      "total_rows": 41088,
+      "pct": 0.0,
+      "status": "PASS",
+      "detail": "raw CSV mixes numeric 0 and text '0'; read as text here"
+    }
+  ],
+  "injected_errors_vs_detected": null,
+  "realism_metrics": {},
+  "kaggle_eda": {
+    "questions": {
+      "Q1": "Which weekly and yearly patterns must a 14-day store forecast capture?",
+      "Q2": "How large are promotion, holiday and Christmas effects, and what causes spikes?",
+      "Q3": "How different are stores (type, assortment, Promo2, state, competition) - does one model fit all?",
+      "Q4": "Which data problems (gaps, closed days, zero sales) would break a forecast or the reorder rule?",
+      "Q5": "Does the synthetic category data behave like real retail data (realism check)?"
+    },
+    "overview": {
+      "rows": 1017209,
+      "stores": 1115,
+      "dates": 942,
+      "date_min": "2013-01-01",
+      "date_max": "2015-07-31",
+      "row_meaning": "one store on one day (open or closed)",
+      "open_rows": 844392,
+      "closed_rows": 172817,
+      "open_zero_sales_rows": 54,
+      "mean_sales_open_day": 6955.959133664481,
+      "median_sales_open_day": 6369.0,
+      "total_sales_eur": 5873180623.0,
+      "store_types": {
+        "a": 602,
+        "b": 17,
+        "c": 148,
+        "d": 348
+      },
+      "assortments": {
+        "a": 593,
+        "b": 9,
+        "c": 513
+      }
+    },
+    "distribution": {
+      "skewness": 1.5949288357537503,
+      "kurtosis": 4.854026585805932,
+      "p99_p50": 2.793060135029047,
+      "store_cv_median": 0.2637108243152014
+    },
+    "trend": {
+      "yoy_growth": {
+        "2014_vs_2013_jan_jul": 0.025002378440135198,
+        "2015_vs_2014_jan_jul": 0.03179098878221387,
+        "2014_vs_2013_full_year": 0.028920995231121793
+      },
+      "same_store_count": 934
+    },
+    "seasonality": {
+      "dow_index": {
+        "0": 1.1812,
+        "1": 1.019,
+        "2": 0.9673,
+        "3": 0.973,
+        "4": 1.0168,
+        "5": 0.8446,
+        "6": 1.1824
+      },
+      "open_share_by_dow": {
+        "0": 0.9505,
+        "1": 0.9883,
+        "2": 0.9744,
+        "3": 0.9232,
+        "4": 0.9506,
+        "5": 0.9954,
+        "6": 0.0248
+      },
+      "month_index": {
+        "1": 0.9437,
+        "2": 0.9473,
+        "3": 1.003,
+        "4": 1.013,
+        "5": 1.0217,
+        "6": 1.0065,
+        "7": 0.9997,
+        "8": 0.9559,
+        "9": 0.9413,
+        "10": 0.9493,
+        "11": 1.0334,
+        "12": 1.2376
+      },
+      "december_index": 1.2376376133354328,
+      "pre_christmas_index_18_23": 1.538841876096577,
+      "saturday_weekday_ratio": 0.8190665291135266,
+      "day_of_month_first_half_vs_second": 1.0156561901093724,
+      "day_of_month_max": {
+        "day": 30,
+        "index": 1.2011425735357948
+      },
+      "day_of_month_min": {
+        "day": 24,
+        "index": 0.8506212781074668
+      }
+    },
+    "autocorrelation": {
+      "acf_all_days": {
+        "1": -0.0258,
+        "7": 0.5522,
+        "14": 0.7314,
+        "28": 0.7,
+        "364": 0.4601,
+        "365": 0.0117
+      },
+      "acf_open_daily_mean": {
+        "1": 0.4283,
+        "7": 0.1507,
+        "14": 0.5751,
+        "28": 0.4717
+      }
+    },
+    "decomposition": {
+      "total_weekly_stl": {
+        "trend_strength": 0.165,
+        "seasonal_strength": 0.675
+      },
+      "total_yearly_weekly_data": {
+        "trend_strength": 0.032,
+        "seasonal_strength": 0.818
+      },
+      "example_stores": {
+        "260": {
+          "trend_strength": 0.039,
+          "seasonal_strength": 0.777
+        },
+        "769": {
+          "trend_strength": 0.656,
+          "seasonal_strength": 0.321
+        },
+        "613": {
+          "trend_strength": 0.19,
+          "seasonal_strength": 0.675
+        }
+      }
+    },
+    "spikes": {
+      "promo_uplift": 0.38768649816790623,
+      "promo_uplift_store_median": 0.4056146666155902,
+      "promo_uplift_by_dow": {
+        "0": 0.5705,
+        "1": 0.448,
+        "2": 0.3681,
+        "3": 0.3213,
+        "4": 0.2207
+      },
+      "holiday_index": {
+        "Christmas": 1.401,
+        "Easter": 1.422,
+        "none": 1.0,
+        "public": 1.221
+      },
+      "holiday_open_rows": {
+        "Christmas": 71,
+        "Easter": 145,
+        "none": 843428,
+        "public": 694
+      },
+      "school_holiday_uplift": 0.044003669196985395,
+      "pre_holiday_index": 1.1133969740863825,
+      "post_holiday_index": 1.1311183429079361,
+      "reopen_day1_index": 1.424546448046913,
+      "reopen_events": 97,
+      "spike_days_robust_z_gt5": 2763,
+      "spike_share_explained_by_promo_dec_reopen": 0.6344553022077452
+    },
+    "comparisons": {
+      "sales_per_customer_by_type": {
+        "a": 8.81,
+        "b": 4.91,
+        "c": 8.46,
+        "d": 11.47
+      },
+      "by_store_type": {
+        "a": {
+          "stores": 602,
+          "mean_sales": 6913.0,
+          "median_cv": 0.273
+        },
+        "b": {
+          "stores": 17,
+          "mean_sales": 10112.3,
+          "median_cv": 0.225
+        },
+        "c": {
+          "stores": 148,
+          "mean_sales": 6917.9,
+          "median_cv": 0.259
+        },
+        "d": {
+          "stores": 348,
+          "mean_sales": 6823.9,
+          "median_cv": 0.256
+        }
+      },
+      "by_assortment": {
+        "a": {
+          "stores": 593,
+          "mean_sales": 6597.4,
+          "median_cv": 0.273
+        },
+        "b": {
+          "stores": 9,
+          "mean_sales": 8558.3,
+          "median_cv": 0.215
+        },
+        "c": {
+          "stores": 513,
+          "mean_sales": 7296.0,
+          "median_cv": 0.258
+        }
+      },
+      "by_promo2": {
+        "0": {
+          "stores": 544,
+          "mean_sales": 7337.7,
+          "median_cv": 0.255
+        },
+        "1": {
+          "stores": 571,
+          "mean_sales": 6550.7,
+          "median_cv": 0.271
+        }
+      },
+      "by_state": {
+        "BE": {
+          "stores": 92,
+          "mean_sales": 8342.9,
+          "median_cv": 0.238
+        },
+        "BW": {
+          "stores": 73,
+          "mean_sales": 6253.3,
+          "median_cv": 0.259
+        },
+        "BY": {
+          "stores": 180,
+          "mean_sales": 6633.9,
+          "median_cv": 0.239
+        },
+        "HB,NI": {
+          "stores": 22,
+          "mean_sales": 7439.6,
+          "median_cv": 0.23
+        },
+        "HE": {
+          "stores": 112,
+          "mean_sales": 6873.5,
+          "median_cv": 0.254
+        },
+        "HH": {
+          "stores": 28,
+          "mean_sales": 7552.6,
+          "median_cv": 0.219
+        },
+        "NW": {
+          "stores": 286,
+          "mean_sales": 7160.0,
+          "median_cv": 0.279
+        },
+        "RP": {
+          "stores": 40,
+          "mean_sales": 5777.2,
+          "median_cv": 0.266
+        },
+        "SH": {
+          "stores": 115,
+          "mean_sales": 6747.7,
+          "median_cv": 0.258
+        },
+        "SN": {
+          "stores": 75,
+          "mean_sales": 6894.3,
+          "median_cv": 0.326
+        },
+        "ST": {
+          "stores": 56,
+          "mean_sales": 6352.4,
+          "median_cv": 0.338
+        },
+        "TH": {
+          "stores": 36,
+          "mean_sales": 6704.4,
+          "median_cv": 0.326
+        }
+      },
+      "by_competition_bin": {
+        "<0.5 km": {
+          "stores": 220,
+          "mean_sales": 7582.6,
+          "median_cv": 0.269
+        },
+        "0.5-2 km": {
+          "stores": 282,
+          "mean_sales": 6873.6,
+          "median_cv": 0.262
+        },
+        "2-5 km": {
+          "stores": 261,
+          "mean_sales": 6676.3,
+          "median_cv": 0.262
+        },
+        "5-20 km": {
+          "stores": 292,
+          "mean_sales": 6733.9,
+          "median_cv": 0.26
+        },
+        ">20 km": {
+          "stores": 57,
+          "mean_sales": 7029.2,
+          "median_cv": 0.308
+        }
+      },
+      "competition_distance_spearman": -0.02812673671694285,
+      "stores_open_on_sunday": 33
+    },
+    "data_gaps": [
+      {
+        "gap_start": "2013-01-01T00:00:00",
+        "gap_end": "2013-01-01T00:00:00",
+        "stores": 1
+      },
+      {
+        "gap_start": "2014-07-01T00:00:00",
+        "gap_end": "2014-12-31T00:00:00",
+        "stores": 180
+      }
+    ]
+  },
+  "figures": [
+    {
+      "number": 1,
+      "file": "fig01_sales_distribution.png",
+      "question": "Q4",
+      "caption": "Open-day sales are right-skewed (skew 1.59, p99/p50 2.79); median store CV 0.26."
+    },
+    {
+      "number": 2,
+      "file": "fig02_trend_daily_sales.png",
+      "question": "Q1",
+      "caption": "Total sales drop in 2014-H2 only because 180 stores have no records; per-store sales grow slowly and peak every December."
+    },
+    {
+      "number": 3,
+      "file": "fig03_trend_year_over_year.png",
+      "question": "Q1",
+      "caption": "Same-store sales: 2014 vs 2013 = +2.9%; 2015 vs 2014 (Jan-Jul) = +3.2%."
+    },
+    {
+      "number": 4,
+      "file": "fig04_seasonality_dow_month_dom.png",
+      "question": "Q1",
+      "caption": "Monday is the strongest open day (1.18), Saturday the weakest (0.84); only 2.5% of stores open on Sunday. December index 1.24."
+    },
+    {
+      "number": 5,
+      "file": "fig05_december_peak.png",
+      "question": "Q2",
+      "caption": "Sales climb through December; 18-23 Dec runs at 1.54x the average day."
+    },
+    {
+      "number": 6,
+      "file": "fig06_acf_pacf_total_sales.png",
+      "question": "Q1",
+      "caption": "Strong weekly memory: ACF lag 7 = 0.55, lag 14 = 0.73; yearly memory sits at lag 364 = 0.46 (same weekday last year), not lag 365 = 0.01."
+    },
+    {
+      "number": 7,
+      "file": "fig07_decomposition_total_weekly.png",
+      "question": "Q1",
+      "caption": "Weekly seasonal strength 0.68; residual spikes line up with holidays and Christmas."
+    },
+    {
+      "number": 8,
+      "file": "fig08_decomposition_total_yearly.png",
+      "question": "Q1",
+      "caption": "Yearly seasonal component: December peak and a summer dip; trend is flat."
+    },
+    {
+      "number": 9,
+      "file": "fig09_decomposition_example_stores.png",
+      "question": "Q3",
+      "caption": "Each store keeps the weekly cycle, but levels and Sunday behaviour differ by type."
+    },
+    {
+      "number": 10,
+      "file": "fig10_promo_and_holiday_effects.png",
+      "question": "Q2",
+      "caption": "Promo days sell +39% more (median store +41%). The few stores open on holidays sell more than usual."
+    },
+    {
+      "number": 11,
+      "file": "fig11_holiday_window_and_reopening.png",
+      "question": "Q2",
+      "caption": "Sales jump the day before a holiday and on the first days after a long closure (catch-up demand)."
+    },
+    {
+      "number": 12,
+      "file": "fig12_store_comparisons.png",
+      "question": "Q3",
+      "caption": "Type b sells most (€10,112/day vs €6,824); Promo2 stores sell -11% vs non-Promo2."
+    },
+    {
+      "number": 13,
+      "file": "fig13_state_comparison.png",
+      "question": "Q3",
+      "caption": "BE stores sell most (€8,343/day), RP least (€5,777): a 44% gap."
+    },
+    {
+      "number": 14,
+      "file": "fig14_store_variance_and_basket.png",
+      "question": "Q3",
+      "caption": "Basket value: type b lowest (€4.9/customer), type d highest (€11.5). Median CV ranges 0.23-0.27 by type."
+    }
+  ]
+}
