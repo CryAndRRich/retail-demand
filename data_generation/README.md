@@ -63,6 +63,55 @@ All within 0.005 of the table. In the plots, skin care swings between 0.22 (wint
 - `date` is stored as text `YYYY-MM-DD` (same as the raw file). Convert it with `pd.to_datetime` when merging with the weather.
 - The split is synthetic: there is no real category information in Rossmann. Seasonal amplitudes are assumptions, not estimated from data.
 
+## Weather
+
+**Objective.** Generate realistic daily weather (temperature and rainfall) for the 12 German states across the full 942-day training window (`2013-01-01` to `2015-07-31`), providing external climate signals for weather-sensitive categories (`skin_care_cosmetics`, `health_vitamins`, `food_drinks`).
+
+**Code and output**
+
+| File | Content |
+|:---|:---|
+| `weather.py` | Run from the repo root: `python data_generation/weather.py` (about 2 seconds) |
+| `data/synthetic/weather_daily.parquet` | state, date, temp_c, rain_mm, is_rainy. 11,304 rows = 12 states x 942 days |
+| `data_generation/figures/fig9_weather_temperature.png`, `fig10_weather_rainfall.png` | Temperature time series / regional curve and rainfall seasonality / state profile |
+
+**Data**: `data/raw/store_states.csv` (12 unique German state codes, including `"HB,NI"`). Seed 42, so every run produces an identical file.
+
+### Rules and the reason for each
+
+| Rule | Why |
+|:---|:---|
+| Complete calendar grid: 12 states x 942 days (`2013-01-01` to `2015-07-31`) | Ensures `merge.py` joins every store-day cleanly with zero missing weather values |
+| Seasonal temperature curve: `(9.5 + state_offset) + (9.5 + amp_offset) x cos(2 pi (day_of_year - 196) / 365.25)` | Matches German climate normals (~0 °C in January, ~19 °C in mid-July) and aligns with the seasonal demand peaks of `skin_care_cosmetics` (July) and `health_vitamins` (January) |
+| Regional offsets per state (e.g., warmer southwest `BW`/`RP`, maritime north `SH`/`HH` with smaller annual swing and more rain, alpine/continental `BY`/`SN` with colder winters) | Captures realistic north–south and maritime–continental climate variation across German states |
+| Shared national AR(1) synoptic noise (`phi = 0.72, sigma = 2.0 °C`) + state-local AR(1) noise (`phi = 0.60, sigma = 1.0 °C`), clipped to `[-10, 35] °C` | Real weather persists over multi-day cold snaps and heatwaves and co-moves across Germany, while staying strictly within realistic German daily-mean bounds |
+| Rainy-day probability: `0.39 + 0.10 x cos(2 pi (day_of_year - 305) / 365.25) + state_rain_offset` | Peaks in autumn (Sep–Nov, around Nov 1) and dips in spring (Apr–Jun), matching the WORK_SPLIT rule |
+| Rainy days draw `1.1 + Gamma(1.3, 4.5)` mm (capped at 60 mm); non-rainy days are `0.0` mm (85%) or light trace `0.1–0.9` mm (15%) | Produces realistic right-skewed daily rainfall totals with zero ambiguity around the `1.0` mm threshold |
+| `is_rainy = 1` when `rain_mm > 1.0`, else `0` | Exact rule from `docs/WORK_SPLIT.md` |
+
+### Results
+
+All checks in `check()` pass:
+
+| Check | Result |
+|:---|:---|
+| Rows & coverage | 11,304 rows (12 states x 942 days), no duplicates, no gaps, no missing values |
+| `temp_c` range & mean | min −10.0 °C, mean 9.3 °C, max 27.5 °C (0% outside `[-10, 35] °C`) |
+| Seasonal temperature swing | January mean **0.3 °C** → July mean **19.4 °C** (+19.1 °C swing) |
+| State mean temperature range | **8.56 °C** (`BY`) to **10.07 °C** (`BW`) |
+| `rain_mm` & `is_rainy` | mean 2.62 mm/day, max 38.8 mm; overall rainy days **37.7%** (autumn **46.3%** vs. spring **29.8%**, +16.5 pp) |
+| Reproducibility | Identical DataFrame across repeated runs (seed 42) |
+
+![weather temperature](figures/fig9_weather_temperature.png)
+
+![weather rainfall](figures/fig10_weather_rainfall.png)
+
+### Decisions and limits
+
+- `date` is stored as text `YYYY-MM-DD` (matching `sales_category_daily.parquet` and `inventory_daily.parquet`). Both `data_generation/merge.py` and `eda/loaders.py` parse it cleanly.
+- Weather is simulated at state level (12 states) rather than exact store postcodes, and represents daily mean temperatures rather than hourly highs/lows.
+- Because `products.py` already generated category demand before weather existed, Member 3 only needs to re-run `python data_generation/merge.py` to replace the temporary placeholder weather in `sales_synthetic_raw.parquet` with this file.
+
 ## Supply chain
 
 **Objective.** Simulate daily stock, deliveries and stockouts for every store x category, using the stock rule in `docs/WORK_SPLIT.md`.

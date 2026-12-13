@@ -26,6 +26,16 @@
 | demand_eur | int | € | >= 0; 0 on closed days; the 6 categories sum to `Sales` | `Sales` split by `sales_share` x seasonal factor x noise x promo boost, whole euros (see `data_generation/README.md`) |
 | units_demand | int | units | >= 0; 0 on closed days | `round(demand_eur / avg_unit_price_eur)`. Real demand: not limited by stock |
 
+## weather_daily.parquet - one row per state x date, 11,304 rows
+
+| Column | Type | Unit | Valid range | How it is generated |
+|:---|:---|:---|:---|:---|
+| state | text | state code | 12 German state codes from `store_states.csv` (`BE`, `BW`, `BY`, `HB,NI`, `HE`, `HH`, `NW`, `RP`, `SH`, `SN`, `ST`, `TH`) | Sorted unique values of `data/raw/store_states.csv` `State` |
+| date | text | `YYYY-MM-DD` | 2013-01-01 - 2015-07-31 (942 calendar days, no gaps) | Daily calendar range covering all dates in `train.csv` |
+| temp_c | float | °C | -10.0 - 35.0 (generated range: -10.0 to 27.5 °C) | Seasonal cosine curve (mean 9.5 °C, amplitude 9.5 °C, peak mid-July, trough mid-January) + state climate offset + shared national & local AR(1) weather noise (seed 42), clipped to [-10, 35] °C, 1 decimal |
+| rain_mm | float | mm | 0.0 - 60.0 (generated range: 0.0 to 38.8 mm) | Bernoulli rainy-day draw with autumn-peaking probability (base 39% ± 10%, peak Nov 1 + state offset); rainy days draw `1.1 + Gamma(1.3, 4.5)` mm; non-rainy days are 0.0 mm (85%) or light drizzle 0.1–0.9 mm (15%), seed 42, 1 decimal |
+| is_rainy | int (0/1) | - | 0 or 1 | `1` when `rain_mm > 1.0`, else `0` |
+
 ## supplier.csv - one row per category, 6 rows
 
 | Column | Type | Unit | Valid range | How it is generated |
