@@ -1,0 +1,21 @@
+step,problem,rule,rows_affected,value_before,value_after,reason
+A01,StateHoliday and source column names,Validate string holiday labels 0/a/b/c; convert CamelCase to snake_case in train/test/store/state tables,1060527,"{'holiday_dtype': 'object', 'non_snake_source_columns': 29}","{'holiday_dtype': 'string', 'non_snake_source_columns': 0}",Affected count is source-row occurrences across four tables. CSV type inference is parser-dependent; 131072 is not a reproducible corruption count.
+A02,Date parsing,Parse exact ISO dates; reject invalid dates,1058297,text,datetime64,Date semantics and weekday validation
+A03,Closed days with zero sales,Preserve rows; mark demand unobserved and training ineligible,172817,172817,172817,Sales during closure do not measure demand
+A04,Open days with zero sales,Preserve as potentially valid zero sales,54,54,54,No evidence supports replacing or deleting observations
+A05,Missing dates: two independent scopes,Audit intervals; do not fill sales,33121,"{'full_history': 33121, 'specified_2014_h2': 33120}","{'full_history': 33121, 'specified_2014_h2': 33120}",Natural gaps remain unobserved
+A06,Missing competition distance (stores),Median across unique stores; add flag,3,3,0,Median=2325.0 metres; avoids sales-row weighting
+A07,Unknown competition opening dates (stores),Keep nullable month/year and unknown flag,354,354,354,Missing knowledge cannot be inferred reliably
+A08,Suspicious competition years (stores),1900/1961 -> unknown month and year; preserve originals,2,2,0,WORK_SPLIT marks these suspicious; no reliable correction available
+A09,Promo2 structural missingness (stores),Preserve not-applicable values and applicability flag,544,544,544,Non-participants do not have a promotion start date
+A10,PromoInterval spelling (stores),Sept -> Sep; validate month tokens,106,106,0,Equivalent month abbreviation; same schedule
+A11,Missing test Open,Historical store weekday/holiday majority; deterministic fallback,11,11,0,"Uses training opening patterns, never future Sales"
+A12,"Duplicate, domain and integrity checks",Unique keys and validated many-to-one joins; fail on invalid values,0,0,0,Joins preserve row count; no duplicate or invalid observations found
+B01,duplicate_row,"Remove redundant exact copies, repeat after normalization",100,100,0,Preserve legitimate observations; quarantine conflicting keys
+B02,category_label,"Canonicalize case, whitespace and separators",200,200,0,No fuzzy category changes; unknown labels quarantined
+B03,missing_day,Anti-join authoritative upstream keys and restore verified fields,50,50,0,Natural historical gaps are not injection errors; absent sources remain incomplete
+B04,missing_discount,Use category valid promo-only median; sensitivity midpoint fallback,100,100,0,Percentage points; no-promo missing values become zero
+B05,negative_units,"Cross-check stock balance and min(available, demand)",20,20,0,Unreliable repairs quarantined; never clip negative targets
+B06,Stockout sales training eligibility,Preserve stockouts; exclude censored observed sales targets,2808,2808,2808,Synthetic units_demand is not censored; use separate target eligibility
+B07,Business-key conflicts and unknown categories,Quarantine unsupported records,0,100,0,Exact duplicate removal and canonical-key validation; all quarantine rows remain auditable
+B08,Final validation,"Check all domains, balances, foreign keys and training flags",0,0,0,No invalid records accepted in clean main data; incomplete restored rows explicitly excluded

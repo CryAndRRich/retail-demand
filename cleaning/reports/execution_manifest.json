@@ -1,0 +1,536 @@
+{
+  "status": "PASS",
+  "mode": "MOCK",
+  "completed_utc": "2026-12-13T07:07:37.518289+00:00",
+  "random_seed": 42,
+  "environment": {
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Admin\\OneDrive\\Desktop\\Project BA\\retail-demand\\cleaning\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "pandas": "2.2.3",
+      "numpy": "2.5.2",
+      "pyarrow": "22.0.0",
+      "matplotlib": "3.10.0",
+      "seaborn": "0.13.2",
+      "pytest": "9.1.1",
+      "jupyter": "1.1.1",
+      "nbformat": "5.10.4",
+      "nbclient": "0.10.2",
+      "ipykernel": "6.29.5",
+      "pypdf": "7.3.1"
+    }
+  },
+  "part_a": {
+    "input_rows": {
+      "train": 1017209,
+      "test": 41088,
+      "store": 1115,
+      "store_states": 1115,
+      "sample_submission": 41088
+    },
+    "output_rows": {
+      "train": 1017209,
+      "test": 41088,
+      "store": 1115
+    },
+    "closed_zero_sales": 172817,
+    "open_zero_sales": 54,
+    "competition_distance_median": 2325.0,
+    "distance_imputed_stores": [
+      291,
+      622,
+      879
+    ],
+    "anomalous_competition_stores": [
+      146,
+      815
+    ],
+    "unknown_competition_stores_after": 356,
+    "test_open_imputed": 11,
+    "gaps": {
+      "full_history": {
+        "stores": 181,
+        "days": 33121
+      },
+      "specified_2014_h2": {
+        "stores": 180,
+        "days": 33120
+      }
+    },
+    "train_date_range": [
+      "2013-01-01",
+      "2015-07-31"
+    ],
+    "test_date_range": [
+      "2015-08-01",
+      "2015-09-17"
+    ],
+    "store_coverage": {
+      "train": 1115,
+      "test": 856,
+      "states": 12
+    },
+    "validation_before": {
+      "train": {
+        "duplicate_keys": 0,
+        "invalid_dates": 0,
+        "day_of_week": 0,
+        "holiday_labels": 0,
+        "invalid_open": 0,
+        "invalid_promo": 0,
+        "invalid_school_holiday": 0,
+        "invalid_sales": 0,
+        "invalid_customers": 0,
+        "closed_positive_sales": 0,
+        "incorrect_eligibility": 0
+      },
+      "test": {
+        "duplicate_keys": 0,
+        "invalid_dates": 0,
+        "day_of_week": 0,
+        "holiday_labels": 0,
+        "invalid_open": 11,
+        "invalid_promo": 0,
+        "invalid_school_holiday": 0
+      }
+    },
+    "validation": {
+      "train": {
+        "duplicate_keys": 0,
+        "invalid_dates": 0,
+        "day_of_week": 0,
+        "holiday_labels": 0,
+        "invalid_open": 0,
+        "invalid_promo": 0,
+        "invalid_school_holiday": 0,
+        "invalid_promo2": 0,
+        "invalid_store_type": 0,
+        "invalid_assortment": 0,
+        "invalid_distance": 0,
+        "invalid_promo2_information": 0,
+        "invalid_sales": 0,
+        "invalid_customers": 0,
+        "closed_positive_sales": 0,
+        "incorrect_eligibility": 0
+      },
+      "test": {
+        "duplicate_keys": 0,
+        "invalid_dates": 0,
+        "day_of_week": 0,
+        "holiday_labels": 0,
+        "invalid_open": 0,
+        "invalid_promo": 0,
+        "invalid_school_holiday": 0,
+        "invalid_promo2": 0,
+        "invalid_store_type": 0,
+        "invalid_assortment": 0,
+        "invalid_distance": 0,
+        "invalid_promo2_information": 0
+      }
+    },
+    "potential_high_sales_outliers_retained": 26694,
+    "duration_seconds": 7.079090399900451
+  },
+  "part_b": {
+    "mode": "MOCK",
+    "input_rows": 41642,
+    "expected_rows": 41592,
+    "output_rows": 41592,
+    "stockout_rows": 2808,
+    "closed_rows": 7116,
+    "excluded_rows": 9924,
+    "incomplete_rows": 0,
+    "raw_duplicate_keys": 100,
+    "quarantine_rows": 0,
+    "validation": {
+      "null_required": 0,
+      "invalid_dates": 0,
+      "unknown_category": 0,
+      "unknown_store": 0,
+      "duplicate_keys": 0,
+      "exact_duplicates": 0,
+      "binary_open": 0,
+      "binary_promo": 0,
+      "binary_is_stockout": 0,
+      "binary_is_rainy": 0,
+      "negative_demand_eur": 0,
+      "negative_units_demand": 0,
+      "fractional_units_demand": 0,
+      "negative_stock_start": 0,
+      "fractional_stock_start": 0,
+      "negative_units_delivered": 0,
+      "fractional_units_delivered": 0,
+      "negative_units_sold": 0,
+      "fractional_units_sold": 0,
+      "negative_stock_end": 0,
+      "fractional_stock_end": 0,
+      "negative_rain_mm": 0,
+      "invalid_discount": 0,
+      "inventory_balance": 0,
+      "sales_above_available": 0,
+      "sales_demand_rule": 0,
+      "stockout_semantics": 0,
+      "closed_demand": 0,
+      "rain_semantics": 0,
+      "training_eligibility": 0,
+      "demand_eligibility": 0
+    },
+    "discount_medians_percentage_points": {
+      "baby_care": 15.1,
+      "hair_body_care": 25.0,
+      "skin_care_cosmetics": 25.0,
+      "household_cleaning": 15.0,
+      "food_drinks": 14.9,
+      "health_vitamins": 7.5
+    },
+    "reconciliation": [
+      {
+        "error_type": "duplicate_row",
+        "expected_count": 100,
+        "detected_count": 100,
+        "repaired_count": 100,
+        "quarantined_count": 0,
+        "unresolved_count": 0,
+        "difference": 0,
+        "detection_rate": 1.0,
+        "status": "PASS",
+        "explanation": "Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit."
+      },
+      {
+        "error_type": "category_label",
+        "expected_count": 200,
+        "detected_count": 200,
+        "repaired_count": 200,
+        "quarantined_count": 0,
+        "unresolved_count": 0,
+        "difference": 0,
+        "detection_rate": 1.0,
+        "status": "PASS",
+        "explanation": "Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit."
+      },
+      {
+        "error_type": "missing_day",
+        "expected_count": 50,
+        "detected_count": 50,
+        "repaired_count": 50,
+        "quarantined_count": 0,
+        "unresolved_count": 0,
+        "difference": 0,
+        "detection_rate": 1.0,
+        "status": "PASS",
+        "explanation": "Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit."
+      },
+      {
+        "error_type": "missing_discount",
+        "expected_count": 100,
+        "detected_count": 100,
+        "repaired_count": 100,
+        "quarantined_count": 0,
+        "unresolved_count": 0,
+        "difference": 0,
+        "detection_rate": 1.0,
+        "status": "PASS",
+        "explanation": "Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit."
+      },
+      {
+        "error_type": "negative_units",
+        "expected_count": 20,
+        "detected_count": 20,
+        "repaired_count": 20,
+        "quarantined_count": 0,
+        "unresolved_count": 0,
+        "difference": 0,
+        "detection_rate": 1.0,
+        "status": "PASS",
+        "explanation": "Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit."
+      }
+    ],
+    "ground_truth_evaluation": [
+      {
+        "error_type": "category_label",
+        "true_positives": 200,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_value_recoveries": 200,
+        "mean_absolute_discount_error_percentage_points": NaN,
+        "note": "Median discount imputation is valid repair, not exact random-value recovery."
+      },
+      {
+        "error_type": "duplicate_row",
+        "true_positives": 100,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_value_recoveries": 100,
+        "mean_absolute_discount_error_percentage_points": NaN,
+        "note": "Median discount imputation is valid repair, not exact random-value recovery."
+      },
+      {
+        "error_type": "missing_day",
+        "true_positives": 50,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_value_recoveries": 50,
+        "mean_absolute_discount_error_percentage_points": NaN,
+        "note": "Median discount imputation is valid repair, not exact random-value recovery."
+      },
+      {
+        "error_type": "missing_discount",
+        "true_positives": 100,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_value_recoveries": 0,
+        "mean_absolute_discount_error_percentage_points": 2.2470000000000003,
+        "note": "Median discount imputation is valid repair, not exact random-value recovery."
+      },
+      {
+        "error_type": "negative_units",
+        "true_positives": 20,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "exact_value_recoveries": 20,
+        "mean_absolute_discount_error_percentage_points": NaN,
+        "note": "Median discount imputation is valid repair, not exact random-value recovery."
+      }
+    ],
+    "input_paths": [
+      "data\\synthetic\\mock_member5\\sales_synthetic_raw_MOCK.parquet",
+      "data\\synthetic\\mock_member5\\sales_upstream_MOCK.parquet",
+      "data\\synthetic\\mock_member5\\injected_errors_MOCK.csv",
+      "data\\synthetic\\mock_member5\\inventory_daily_MOCK.parquet",
+      "data\\synthetic\\mock_member5\\weather_daily_MOCK.parquet"
+    ],
+    "output_path": "data\\processed\\mock_member5\\sales_clean_MOCK.parquet",
+    "duration_seconds": 2.866809899918735,
+    "unresolved_issues": [],
+    "full_scale_real_verified": false
+  },
+  "upstream_profile_rows": 6103254,
+  "input_paths": [
+    "data/raw/train.csv",
+    "data/raw/test.csv",
+    "data/raw/store.csv",
+    "data/raw/store_states.csv",
+    "data/raw/sample_submission.csv",
+    "data/synthetic/category_master.csv",
+    "data/synthetic/sales_category_daily.parquet",
+    "data\\synthetic\\mock_member5\\sales_synthetic_raw_MOCK.parquet",
+    "data\\synthetic\\mock_member5\\sales_upstream_MOCK.parquet",
+    "data\\synthetic\\mock_member5\\injected_errors_MOCK.csv",
+    "data\\synthetic\\mock_member5\\inventory_daily_MOCK.parquet",
+    "data\\synthetic\\mock_member5\\weather_daily_MOCK.parquet"
+  ],
+  "tests": {
+    "passed": 46,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 2.3683670999016613
+  },
+  "notebook": {
+    "status": "PASS",
+    "executed_code_cells": 16,
+    "duration_seconds": 14.084722799947485,
+    "working_directory": "C:\\Users\\Admin\\OneDrive\\Desktop\\Project BA\\retail-demand",
+    "alternate_working_directory": {
+      "status": "PASS",
+      "executed_code_cells": 16,
+      "duration_seconds": 13.906374200014398,
+      "working_directory": "C:\\Users\\Admin\\OneDrive\\Desktop\\Project BA\\retail-demand\\cleaning"
+    }
+  },
+  "stage_seconds": {
+    "part_a": 7.103186799911782,
+    "part_b": 2.872375699924305
+  },
+  "protected_inputs_unchanged": true,
+  "charts": [
+    "cleaning\\figures\\part_a\\A00_missing_values.png",
+    "cleaning\\figures\\part_a\\A01.png",
+    "cleaning\\figures\\part_a\\A02.png",
+    "cleaning\\figures\\part_a\\A03.png",
+    "cleaning\\figures\\part_a\\A04.png",
+    "cleaning\\figures\\part_a\\A05.png",
+    "cleaning\\figures\\part_a\\A06.png",
+    "cleaning\\figures\\part_a\\A07.png",
+    "cleaning\\figures\\part_a\\A08.png",
+    "cleaning\\figures\\part_a\\A09.png",
+    "cleaning\\figures\\part_a\\A10.png",
+    "cleaning\\figures\\part_a\\A11.png",
+    "cleaning\\figures\\part_a\\A12.png",
+    "cleaning\\figures\\part_a\\A13_seven_dimensions.png",
+    "cleaning\\figures\\part_a\\A14_final_validation.png",
+    "cleaning\\figures\\part_b_mock\\B01.png",
+    "cleaning\\figures\\part_b_mock\\B02.png",
+    "cleaning\\figures\\part_b_mock\\B03.png",
+    "cleaning\\figures\\part_b_mock\\B04.png",
+    "cleaning\\figures\\part_b_mock\\B05.png",
+    "cleaning\\figures\\part_b_mock\\B06.png",
+    "cleaning\\figures\\part_b_mock\\B07.png",
+    "cleaning\\figures\\part_b_mock\\B08.png",
+    "cleaning\\figures\\part_b_mock\\B09_reconciliation.png",
+    "cleaning\\figures\\part_b_mock\\B10_recovery.png"
+  ],
+  "outputs": [
+    {
+      "path": "data\\processed\\.gitkeep",
+      "bytes": 0
+    },
+    {
+      "path": "data\\processed\\cleaning_log.csv",
+      "bytes": 2219
+    },
+    {
+      "path": "data\\processed\\cleaning_log_part_a.csv",
+      "bytes": 2219
+    },
+    {
+      "path": "data\\processed\\part_a_initial_profile.csv",
+      "bytes": 6705
+    },
+    {
+      "path": "data\\processed\\part_a_quality_summary.csv",
+      "bytes": 748
+    },
+    {
+      "path": "data\\processed\\part_a_quality_summary.json",
+      "bytes": 2538
+    },
+    {
+      "path": "data\\processed\\part_a_seven_dimensions.csv",
+      "bytes": 1098
+    },
+    {
+      "path": "data\\processed\\rossmann_clean.parquet",
+      "bytes": 5142500
+    },
+    {
+      "path": "data\\processed\\rossmann_missing_date_gaps.csv",
+      "bytes": 29847
+    },
+    {
+      "path": "data\\processed\\rossmann_potential_anomalies.json",
+      "bytes": 1687
+    },
+    {
+      "path": "data\\processed\\rossmann_store_audit.csv",
+      "bytes": 780
+    },
+    {
+      "path": "data\\processed\\rossmann_store_clean.parquet",
+      "bytes": 28446
+    },
+    {
+      "path": "data\\processed\\rossmann_test_clean.parquet",
+      "bytes": 312690
+    },
+    {
+      "path": "data\\processed\\rossmann_test_open_audit.csv",
+      "bytes": 825
+    },
+    {
+      "path": "data\\processed\\mock_member5\\cleaning_log_A_and_B_MOCK.csv",
+      "bytes": 3526
+    },
+    {
+      "path": "data\\processed\\mock_member5\\cleaning_log_part_b_MOCK.csv",
+      "bytes": 1372
+    },
+    {
+      "path": "data\\processed\\mock_member5\\error_detection_audit_MOCK.csv",
+      "bytes": 36113
+    },
+    {
+      "path": "data\\processed\\mock_member5\\error_reconciliation_MOCK.csv",
+      "bytes": 904
+    },
+    {
+      "path": "data\\processed\\mock_member5\\manifest_evaluation_MOCK.csv",
+      "bytes": 684
+    },
+    {
+      "path": "data\\processed\\mock_member5\\part_b_quality_summary_MOCK.json",
+      "bytes": 5809
+    },
+    {
+      "path": "data\\processed\\mock_member5\\quarantine_audit_MOCK.csv",
+      "bytes": 42
+    },
+    {
+      "path": "data\\processed\\mock_member5\\quarantine_MOCK.parquet",
+      "bytes": 8304
+    },
+    {
+      "path": "data\\processed\\mock_member5\\sales_clean_MOCK.parquet",
+      "bytes": 528943
+    },
+    {
+      "path": "data\\processed\\mock_member5\\sales_missing_days_audit_MOCK.csv",
+      "bytes": 5364
+    },
+    {
+      "path": "data\\processed\\mock_member5\\unresolved_errors_MOCK.csv",
+      "bytes": 51
+    }
+  ],
+  "duration_seconds": 30.93476719991304,
+  "unresolved_issues": [
+    "Official Part B REAL execution blocked: upstream raw sales and error log absent."
+  ],
+  "final_verification": {
+    "status": "PASS",
+    "verified_processed_files": [
+      "data\\processed\\.gitkeep",
+      "data\\processed\\cleaning_log.csv",
+      "data\\processed\\cleaning_log_part_a.csv",
+      "data\\processed\\part_a_initial_profile.csv",
+      "data\\processed\\part_a_quality_summary.csv",
+      "data\\processed\\part_a_quality_summary.json",
+      "data\\processed\\part_a_seven_dimensions.csv",
+      "data\\processed\\rossmann_clean.parquet",
+      "data\\processed\\rossmann_missing_date_gaps.csv",
+      "data\\processed\\rossmann_potential_anomalies.json",
+      "data\\processed\\rossmann_store_audit.csv",
+      "data\\processed\\rossmann_store_clean.parquet",
+      "data\\processed\\rossmann_test_clean.parquet",
+      "data\\processed\\rossmann_test_open_audit.csv",
+      "data\\processed\\mock_member5\\cleaning_log_A_and_B_MOCK.csv",
+      "data\\processed\\mock_member5\\cleaning_log_part_b_MOCK.csv",
+      "data\\processed\\mock_member5\\error_detection_audit_MOCK.csv",
+      "data\\processed\\mock_member5\\error_reconciliation_MOCK.csv",
+      "data\\processed\\mock_member5\\manifest_evaluation_MOCK.csv",
+      "data\\processed\\mock_member5\\part_b_quality_summary_MOCK.json",
+      "data\\processed\\mock_member5\\quarantine_audit_MOCK.csv",
+      "data\\processed\\mock_member5\\quarantine_MOCK.parquet",
+      "data\\processed\\mock_member5\\sales_clean_MOCK.parquet",
+      "data\\processed\\mock_member5\\sales_missing_days_audit_MOCK.csv",
+      "data\\processed\\mock_member5\\unresolved_errors_MOCK.csv"
+    ],
+    "protected_inputs_unchanged": true,
+    "deterministic_data_artifacts": 12,
+    "data_hashes": {
+      "data\\processed\\rossmann_clean.parquet": "19c3cbf4aa2884916368c395e5dfc00e161f1cd4eacc36e4eae02e9245d29d1f",
+      "data\\processed\\rossmann_store_clean.parquet": "2e5dcd59b0c58a5d0cf0f0fc35b66e77802bcce641366d0605460d4c33b759e5",
+      "data\\processed\\rossmann_test_clean.parquet": "9c1c7ea925d17ed82fee69e0e96da1e708572414299af8f4c9255739bf44604e",
+      "data\\processed\\mock_member5\\quarantine_MOCK.parquet": "236a7c4962839c2b04fe5451fe28084e40d9584566dfb7273f8b837179130faa",
+      "data\\processed\\mock_member5\\sales_clean_MOCK.parquet": "044d97a44ca373bfc65f4fee7e4344b5de77d855aa116f966be5966d528d86c7",
+      "data\\synthetic\\mock_member5\\inventory_daily_MOCK.parquet": "845a3d1cbca0c62fbe830048b12f4fab36a64d5f0cd7da1fb2240830e6ac96aa",
+      "data\\synthetic\\mock_member5\\sales_reference_MOCK.parquet": "2775e9f48a9869f2d6f27e556c94e96720a912df7c97d289d923c306788e82b0",
+      "data\\synthetic\\mock_member5\\sales_synthetic_raw_MOCK.parquet": "3655bc528863655ffe79d1b8e5dba5720bed1d3fe665733c323197ea4fa2d512",
+      "data\\synthetic\\mock_member5\\sales_upstream_MOCK.parquet": "263b2d5f6e081e88158119c41ecc5e4069d2a79a0aadf932e96062e67f74bc16",
+      "data\\synthetic\\mock_member5\\weather_daily_MOCK.parquet": "ef6a6926e916656736cfa9a198fa1151d8b32dca83d2da4563cfaf72d21b1565",
+      "data\\synthetic\\mock_member5\\injected_errors_MOCK.csv": "9eb3a1e269ca42603d8ae56fd2cdd11d101d650e4a8a2a8ef7176914b8aaeaba",
+      "data\\synthetic\\mock_member5\\injection_manifest_MOCK.csv": "ccefcc599071aa43941a22a08e77db71cf3b190de52fead9aaa7c76f15845be6"
+    },
+    "alternate_working_directory_notebook": {
+      "status": "PASS",
+      "executed_code_cells": 16,
+      "duration_seconds": 13.906374200014398,
+      "working_directory": "C:\\Users\\Admin\\OneDrive\\Desktop\\Project BA\\retail-demand\\cleaning"
+    },
+    "figure_count": 25,
+    "git_tracked_changes": [],
+    "branch": "curr",
+    "duration_seconds": 14.382578399963677
+  }
+}

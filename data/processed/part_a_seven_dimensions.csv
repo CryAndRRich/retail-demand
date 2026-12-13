@@ -1,0 +1,8 @@
+dimension,definition,checks,before,after,status,limitations
+accuracy,Agreement with reality,Closed positive sales; weekday proxy,0,0,not-verifiable,Internal checks pass; no external ground truth.
+completeness,Required information is present,Distance missing stores + Open missing test rows,14,0,partial,Unknown competition dates and 33121 missing store-days remain.
+consistency,Representations and rules agree,Sept labels + suspicious opening years,108,0,pass,Structural Promo2 absence is intentionally preserved.
+timeliness,Coverage and availability fit purpose,Full historical missing store-days,33121,33121,partial,Historical window 2013-01-01 to 2015-07-31; ingestion latency/freshness not verifiable.
+validity,Values satisfy declared domains,Missing required test Open,11,0,pass,Historical training/test windows checked; unknown metadata remains nullable.
+uniqueness,One record per business key,Input duplicate keys,0,0,pass,No observations removed.
+integrity,Relationships preserve keys and grain,Orphan stores and join row inflation,0,0,pass,Store/state joins validated many-to-one.

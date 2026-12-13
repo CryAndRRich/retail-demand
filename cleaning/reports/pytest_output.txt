@@ -1,0 +1,61 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Admin\OneDrive\Desktop\Project BA\retail-demand\cleaning\.venv\Scripts\python.exe
+cachedir: cleaning\.pytest_cache
+rootdir: C:\Users\Admin\OneDrive\Desktop\Project BA\retail-demand
+collecting ... collected 46 items
+
+cleaning/tests/test_part_a.py::test_snake_case[StateHoliday-state_holiday] PASSED [  2%]
+cleaning/tests/test_part_a.py::test_snake_case[DayOfWeek-day_of_week] PASSED [  4%]
+cleaning/tests/test_part_a.py::test_snake_case[CompetitionOpenSinceYear-competition_open_since_year] PASSED [  6%]
+cleaning/tests/test_part_a.py::test_snake_case[Promo2SinceWeek-promo2_since_week] PASSED [  8%]
+cleaning/tests/test_part_a.py::test_holidays PASSED                      [ 10%]
+cleaning/tests/test_part_a.py::test_dates PASSED                         [ 13%]
+cleaning/tests/test_part_a.py::test_closed_and_open_zero PASSED          [ 15%]
+cleaning/tests/test_part_a.py::test_missing_date_scopes PASSED           [ 17%]
+cleaning/tests/test_part_a.py::test_distance_unique_store_median PASSED  [ 19%]
+cleaning/tests/test_part_a.py::test_competition_year_and_unknown PASSED  [ 21%]
+cleaning/tests/test_part_a.py::test_promo_structural_missingness PASSED  [ 23%]
+cleaning/tests/test_part_a.py::test_promo_interval PASSED                [ 26%]
+cleaning/tests/test_part_a.py::test_test_open_historical_and_fallback PASSED [ 28%]
+cleaning/tests/test_part_a.py::test_join_cardinality PASSED              [ 30%]
+cleaning/tests/test_part_a.py::test_duplicate_keys PASSED                [ 32%]
+cleaning/tests/test_part_b.py::test_exact_duplicates PASSED              [ 34%]
+cleaning/tests/test_part_b.py::test_category_format PASSED               [ 36%]
+cleaning/tests/test_part_b.py::test_unknown_category PASSED              [ 39%]
+cleaning/tests/test_part_b.py::test_duplicates_after_normalization PASSED [ 41%]
+cleaning/tests/test_part_b.py::test_conflicting_keys_quarantined PASSED  [ 43%]
+cleaning/tests/test_part_b.py::test_expected_keys_natural_gaps PASSED    [ 45%]
+cleaning/tests/test_part_b.py::test_recover_missing_from_verified_sources PASSED [ 47%]
+cleaning/tests/test_part_b.py::test_missing_inventory_demand_disagreement PASSED [ 50%]
+cleaning/tests/test_part_b.py::test_promo_only_median PASSED             [ 52%]
+cleaning/tests/test_part_b.py::test_discount_fallback_percentage_units[baby_care-15] PASSED [ 54%]
+cleaning/tests/test_part_b.py::test_discount_fallback_percentage_units[hair_body_care-25] PASSED [ 56%]
+cleaning/tests/test_part_b.py::test_discount_fallback_percentage_units[health_vitamins-7.5] PASSED [ 58%]
+cleaning/tests/test_part_b.py::test_nonpromo_missing_discount PASSED     [ 60%]
+cleaning/tests/test_part_b.py::test_negative_units_recovery PASSED       [ 63%]
+cleaning/tests/test_part_b.py::test_unreliable_negative_not_clipped PASSED [ 65%]
+cleaning/tests/test_part_b.py::test_stockout_and_separate_targets PASSED [ 67%]
+cleaning/tests/test_part_b.py::test_validation_catches_corruption[stock_end-0-inventory_balance] PASSED [ 69%]
+cleaning/tests/test_part_b.py::test_validation_catches_corruption[units_sold-101-sales_above_available] PASSED [ 71%]
+cleaning/tests/test_part_b.py::test_validation_catches_corruption[is_stockout-1-stockout_semantics] PASSED [ 73%]
+cleaning/tests/test_part_b.py::test_validation_catches_corruption[discount_pct-0.1-invalid_discount] PASSED [ 76%]
+cleaning/tests/test_part_b.py::test_validation_catches_corruption[open-2-binary_open] PASSED [ 78%]
+cleaning/tests/test_part_b.py::test_validation_catches_corruption[units_sold-1.5-fractional_units_sold] PASSED [ 80%]
+cleaning/tests/test_part_b.py::test_validation_catches_corruption[rain_mm--1-negative_rain_mm] PASSED [ 82%]
+cleaning/tests/test_part_b.py::test_incomplete_excluded PASSED           [ 84%]
+cleaning/tests/test_part_b.py::test_simulation_reproducibility_and_balance PASSED [ 86%]
+cleaning/tests/test_part_b.py::test_injection_reproducibility PASSED     [ 89%]
+cleaning/tests/test_part_b.py::test_mode_selection PASSED                [ 91%]
+cleaning/tests/test_part_b.py::test_end_to_end_small_fixture PASSED      [ 93%]
+cleaning/tests/test_part_b.py::test_unresolved_quarantine_pipeline PASSED [ 95%]
+cleaning/tests/test_part_b.py::test_schema_mismatch_fails PASSED         [ 97%]
+cleaning/tests/test_part_b.py::test_real_mode_multiple_partitions_with_fixture PASSED [100%]
+
+============================== warnings summary ===============================
+cleaning/tests/test_part_b.py::test_real_mode_multiple_partitions_with_fixture
+  C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\pandas\core\internals\concat.py:510: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+    return dtype.type("NaT")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\Admin\OneDrive\Desktop\Project BA\retail-demand\cleaning\reports\pytest_results.xml -
+======================== 46 passed, 1 warning in 1.12s ========================

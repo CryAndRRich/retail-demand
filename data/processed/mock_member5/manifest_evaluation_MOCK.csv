@@ -1,0 +1,6 @@
+error_type,true_positives,false_positives,false_negatives,exact_value_recoveries,mean_absolute_discount_error_percentage_points,note
+category_label,200,0,0,200,,"Median discount imputation is valid repair, not exact random-value recovery."
+duplicate_row,100,0,0,100,,"Median discount imputation is valid repair, not exact random-value recovery."
+missing_day,50,0,0,50,,"Median discount imputation is valid repair, not exact random-value recovery."
+missing_discount,100,0,0,0,2.2470000000000003,"Median discount imputation is valid repair, not exact random-value recovery."
+negative_units,20,0,0,20,,"Median discount imputation is valid repair, not exact random-value recovery."

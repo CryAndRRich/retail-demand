@@ -1,0 +1,78 @@
+{
+  "rows": 6103254,
+  "schema": "store: int32\ndate: large_string\nopen: int8\ncategory_id: large_string\npromo: int8\ndiscount_pct: double\ndemand_eur: int64\nunits_demand: int64\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 993",
+  "missing": {
+    "store": 0,
+    "date": 0,
+    "open": 0,
+    "category_id": 0,
+    "promo": 0,
+    "discount_pct": 0,
+    "demand_eur": 0,
+    "units_demand": 0
+  },
+  "category_counts": {
+    "baby_care": 1017209,
+    "food_drinks": 1017209,
+    "hair_body_care": 1017209,
+    "health_vitamins": 1017209,
+    "household_cleaning": 1017209,
+    "skin_care_cosmetics": 1017209
+  },
+  "stores": 1115,
+  "min": {
+    "store": 1.0,
+    "open": 0.0,
+    "promo": 0.0,
+    "discount_pct": 0.0,
+    "demand_eur": 0.0,
+    "units_demand": 0.0,
+    "date": "2013-01-01"
+  },
+  "max": {
+    "store": 1115.0,
+    "open": 1.0,
+    "promo": 1.0,
+    "discount_pct": 30.0,
+    "demand_eur": 12823.0,
+    "units_demand": 2563.0,
+    "date": "2015-07-31"
+  },
+  "mean": {
+    "store": 558.4297268309659,
+    "open": 0.8301066939045958,
+    "promo": 0.3815145166824124,
+    "discount_pct": 6.516870181054237,
+    "demand_eur": 962.3031620509322,
+    "units_demand": 231.0034081819305
+  },
+  "std_population": {
+    "store": 321.90849291209173,
+    "open": 0.3755390401001972,
+    "promo": 0.485758366107057,
+    "discount_pct": 9.288641818370479,
+    "demand_eur": 739.8890284229494,
+    "units_demand": 197.50731780700494
+  },
+  "violations": {
+    "negative_store": 0,
+    "negative_open": 0,
+    "negative_promo": 0,
+    "negative_discount_pct": 0,
+    "negative_demand_eur": 0,
+    "negative_units_demand": 0,
+    "invalid_discount": 0,
+    "closed_positive_demand": 0
+  },
+  "upstream_availability": {
+    "sales_synthetic_raw.parquet": false,
+    "injected_errors.csv": false,
+    "inventory_daily.parquet": false,
+    "supplier.csv": false,
+    "weather_daily.parquet": false
+  },
+  "schema_discrepancies": [
+    "Date is text YYYY-MM-DD upstream, converted to timestamp in cleaned outputs.",
+    "DATA_DICTIONARY contains only Member 2 fields; stock/weather definitions sourced from WORK_SPLIT."
+  ]
+}

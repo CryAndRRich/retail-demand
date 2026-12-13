@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "stores": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "start": "2014-01-01",
+  "end": "2014-12-31",
+  "source_rows": 41592,
+  "dirty_rows": 41642,
+  "stockout_rows": 2808,
+  "natural_gap_keys": 2208,
+  "simplifications": [
+    "Initial stock uses first 28 observed days; only fixture initialization.",
+    "At historical gaps pending deliveries are received on next observed date; no fictitious daily demand.",
+    "No expiry simulation; no supplier table; category master lead times used."
+  ]
+}

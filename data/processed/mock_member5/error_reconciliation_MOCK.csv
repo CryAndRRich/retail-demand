@@ -1,0 +1,6 @@
+error_type,expected_count,detected_count,repaired_count,quarantined_count,unresolved_count,difference,detection_rate,status,explanation
+duplicate_row,100,100,100,0,0,0,1.0,PASS,Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit.
+category_label,200,200,200,0,0,0,1.0,PASS,Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit.
+missing_day,50,50,50,0,0,0,1.0,PASS,Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit.
+missing_discount,100,100,100,0,0,0,1.0,PASS,Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit.
+negative_units,20,20,20,0,0,0,1.0,PASS,Count agreement is not record-level accuracy. Overlaps may change counts; incomplete recovery remains explicit.

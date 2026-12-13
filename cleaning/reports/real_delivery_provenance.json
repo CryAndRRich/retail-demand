@@ -1,0 +1,113 @@
+{
+  "repository": "retail-demand",
+  "remote": "https://github.com/CryAndRRich/retail-demand.git",
+  "commit": "5f0790b6baca2fb64a045d1e78378ac3b7353b44",
+  "files": [
+    {
+      "source_path": "data/synthetic/sales_synthetic_raw.parquet",
+      "local_path": "data\\synthetic\\sales_synthetic_raw.parquet",
+      "git_blob": "7bd2ea5e4f23b74ddde97937f277bfdd7e653d47",
+      "sha256": "32fb0834c9a570fdce024f34abf86b8296073d761032c468a9c182656dc3bea9",
+      "bytes": 57893416
+    },
+    {
+      "source_path": "data/synthetic/injected_errors.csv",
+      "local_path": "data\\synthetic\\injected_errors.csv",
+      "git_blob": "84f49816e6febff5860cd58b16322ef5717ec8a7",
+      "sha256": "361b17ad74ff816ef4f62a85af7f264e6b4cef58daec7e2d677691ac69d2ea31",
+      "bytes": 451
+    },
+    {
+      "source_path": "data/synthetic/inventory_daily.parquet",
+      "local_path": "data\\synthetic\\inventory_daily.parquet",
+      "git_blob": "86225daa789053fd16ba88d102b810923512a2f6",
+      "sha256": "923eb57b509f583d3d1668b67afa5c4303a47516ff84a76298df88d9fc2e82ea",
+      "bytes": 41010359
+    },
+    {
+      "source_path": "data/synthetic/supplier.csv",
+      "local_path": "data\\synthetic\\supplier.csv",
+      "git_blob": "96cff81c87bc4aaa79fdcc2923d3ed8817726da6",
+      "sha256": "23ccf21f70429a3e680ce9a5d9d1799efc78aa601b277dda4a2391b9cbb7e74d",
+      "bytes": 282
+    },
+    {
+      "source_path": "data/synthetic/weather_daily.parquet",
+      "local_path": "data\\synthetic\\weather_daily.parquet",
+      "git_blob": "a0fd8f2690e2a58816c1c50c1986cc3a0e5d046b",
+      "sha256": "6292d79c1901488f1990a95f877b906add05b6fbbffc3a466021398caf94384f",
+      "bytes": 39376
+    },
+    {
+      "source_path": "README.md",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\README.md",
+      "git_blob": "e9f2099e4641773b35e9434cf7a9cbcb9730cc43",
+      "sha256": "02f084b1b69881fd4e5b3a7c4ae48a081b17e42a2cbd6c85954783e2722df166",
+      "bytes": 2332
+    },
+    {
+      "source_path": "requirements.txt",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\requirements.txt",
+      "git_blob": "27fba230869150032f7f18c55d347c7d4582e5f2",
+      "sha256": "9dc22ff870781ae820bf6922f9f6d71a667f3fe7563ab14598e3f0aca9ed1cb5",
+      "bytes": 127
+    },
+    {
+      "source_path": "docs/WORK_SPLIT.md",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\docs\\WORK_SPLIT.md",
+      "git_blob": "f6a1bfab0f0be605ef86f679321b53f914859e52",
+      "sha256": "407053320b316d5b1383a0162dedcf1b154ec8625cb8fe68972fa875a2686169",
+      "bytes": 19024
+    },
+    {
+      "source_path": "docs/DATA_DICTIONARY.md",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\docs\\DATA_DICTIONARY.md",
+      "git_blob": "6acf82220a3f4233b8aa10b6659aa101708415d4",
+      "sha256": "aa0891e9f6d03ecb69d32ae6ca6b245f0c183fa522a48d6c11736da99f6a2403",
+      "bytes": 6159
+    },
+    {
+      "source_path": "docs/Retail_FMCG_Demand_Forecasting_Project_Announcement.pdf",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\docs\\Retail_FMCG_Demand_Forecasting_Project_Announcement.pdf",
+      "git_blob": "4503c2202bd5d931c461a4098bbdbe327f438be8",
+      "sha256": "3aea579355a1813c988d5ab041000dbcd943edf59436072f709ce1170fd28ee8",
+      "bytes": 182243
+    },
+    {
+      "source_path": "data_generation/README.md",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\data_generation\\README.md",
+      "git_blob": "1a29dcb2b8742d4594be43b0bdc70969918ae2fa",
+      "sha256": "26d426f404becbbcf64e311638b401b93ff97d950aab7d197780ef9f69df9836",
+      "bytes": 14184
+    },
+    {
+      "source_path": "data_generation/products.py",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\data_generation\\products.py",
+      "git_blob": "ca9214311bbb318aed19fbe6c7b54aa649713833",
+      "sha256": "efd59e9f74550d4104ab4a4691ac6a4aac764597aa4c14d61be78ce9b0f1fcf9",
+      "bytes": 8578
+    },
+    {
+      "source_path": "data_generation/supply_chain.py",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\data_generation\\supply_chain.py",
+      "git_blob": "97ec27c91ac3d406dde7a624857278794c3a3a4f",
+      "sha256": "f54e4ad5aac5783ef085a526135dbd3fd8513c6f1ee5999aa7f3dfa10d8a3ad2",
+      "bytes": 11917
+    },
+    {
+      "source_path": "data_generation/merge.py",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\data_generation\\merge.py",
+      "git_blob": "d47614b82394b4d2948487fe0b53a8cf8f26294c",
+      "sha256": "5a743512aebeaa2a6360c42129fe66eb922969623264ed4d1526f8aca7047e73",
+      "bytes": 7135
+    },
+    {
+      "source_path": "data_generation/weather.py",
+      "local_path": "cleaning\\reports\\upstream_sources\\5f0790b6baca2fb64a045d1e78378ac3b7353b44\\data_generation\\weather.py",
+      "git_blob": "1a5e5cbd49ea39da02ca92f4fd04d0f2a4d81fdb",
+      "sha256": "02d6ddb684e840e6579adb5b42a0b04e4751497e0f295cc63dbd6752e863e667",
+      "bytes": 11895
+    }
+  ],
+  "preexisting_inputs_unchanged": true
+}

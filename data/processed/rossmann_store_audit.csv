@@ -1,0 +1,6 @@
+store,store_type,assortment,competition_distance,competition_open_since_month,competition_open_since_year,promo2,promo2_since_week,promo2_since_year,promo_interval,competition_distance_imputed,competition_open_since_year_original,competition_open_since_month_original,competition_year_anomaly,competition_open_invalid,competition_open_unknown,promo2_applicable,promo2_information_invalid,state
+146,d,c,8050.0,,,1,48,2012,"Jan,Apr,Jul,Oct",False,1961,10,True,False,True,True,False,NW
+291,d,a,2325.0,,,0,,,,True,,,False,False,True,False,False,SN
+622,a,c,2325.0,,,0,,,,True,,,False,False,True,False,False,SH
+815,a,a,590.0,,,1,40,2014,"Jan,Apr,Jul,Oct",False,1900,1,True,False,True,True,False,BY
+879,d,a,2325.0,,,1,5,2013,"Feb,May,Aug,Nov",True,,,False,False,True,True,False,BY
