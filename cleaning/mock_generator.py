@@ -22,8 +22,10 @@ def simulate_inventory(sales, master, seed=SEED):
         lead = int(leads[category])
         for row in group.itertuples():
             start = stock
-            delivered = sum(q for due, q in pending if due <= row.date)
-            pending = [(due, q) for due, q in pending if due > row.date]
+            # Match the REAL delivery contract: overdue deliveries wait for an open day.
+            delivered = sum(q for due, q in pending if due <= row.date) if row.open == 1 else 0
+            if row.open == 1:
+                pending = [(due, q) for due, q in pending if due > row.date]
             stock += delivered
             # Review at start of Monday; use only past demand and inventory position.
             if row.date.dayofweek == 0:
@@ -92,8 +94,8 @@ def generate():
     reference = reference.merge(states, on='store', validate='many_to_one')
     weather = reference[['state', 'date']].drop_duplicates().sort_values(['state', 'date']).reset_index(drop=True)
     rng = np.random.default_rng(SEED)
-    weather['temp_c'] = (10 + 13 * np.cos(2 * np.pi * (weather.date.dt.dayofyear - 200) / 365.25) + rng.normal(0, 3, len(weather))).round(2)
-    weather['rain_mm'] = np.where(rng.random(len(weather)) < .4, rng.gamma(2, 2, len(weather)), 0).round(2)
+    weather['temp_c'] = (10 + 13 * np.cos(2 * np.pi * (weather.date.dt.dayofyear - 200) / 365.25) + rng.normal(0, 3, len(weather))).clip(-10,35).round(2)
+    weather['rain_mm'] = np.where(rng.random(len(weather)) < .4, rng.gamma(2, 2, len(weather)), 0).clip(0,60).round(2)
     weather['is_rainy'] = weather.rain_mm.gt(1).astype('int8')
     reference = reference.merge(weather, on=['state', 'date'], validate='many_to_one')
     dirty, error_log, manifest = inject_errors(reference)

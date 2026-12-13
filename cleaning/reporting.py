@@ -11,6 +11,9 @@ def table(df):
 
 
 def write_reports(manifest):
+    if manifest['part_b']['mode'] == 'REAL':
+        from .real_reporting import write_real_reports
+        return write_real_reports(manifest)
     a,b = manifest['part_a'],manifest['part_b']
     mock = b['mode'] == 'MOCK'
     folder = OUT/'mock_member5' if mock else OUT

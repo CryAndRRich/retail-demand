@@ -1,0 +1,709 @@
+[
+  {
+    "path": "cleaning/Cleaning.ipynb",
+    "exists": true,
+    "bytes": 2305888,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "executed_code_cells": 16
+  },
+  {
+    "path": "cleaning/README.md",
+    "exists": true,
+    "bytes": 24781,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "cleaning/reports/MEMBER5_COMPLETION_REPORT.md",
+    "exists": true,
+    "bytes": 6918,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "data/processed/rossmann_clean.parquet",
+    "exists": true,
+    "bytes": 5142500,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "rows": 1017209,
+    "columns": 30,
+    "schema": {
+      "store": "int64",
+      "day_of_week": "int64",
+      "date": "timestamp[ns]",
+      "sales": "int64",
+      "customers": "int64",
+      "open": "int64",
+      "promo": "int64",
+      "state_holiday": "string",
+      "school_holiday": "int64",
+      "demand_not_observed": "bool",
+      "open_zero_sales": "bool",
+      "eligible_for_demand_training": "bool",
+      "store_type": "string",
+      "assortment": "string",
+      "competition_distance": "double",
+      "competition_open_since_month": "int64",
+      "competition_open_since_year": "int64",
+      "promo2": "int64",
+      "promo2_since_week": "int64",
+      "promo2_since_year": "int64",
+      "promo_interval": "string",
+      "competition_distance_imputed": "bool",
+      "competition_open_since_year_original": "int64",
+      "competition_open_since_month_original": "int64",
+      "competition_year_anomaly": "bool",
+      "competition_open_invalid": "bool",
+      "competition_open_unknown": "bool",
+      "promo2_applicable": "bool",
+      "promo2_information_invalid": "bool",
+      "state": "string"
+    },
+    "pandas_load_verified": true
+  },
+  {
+    "path": "data/processed/rossmann_test_clean.parquet",
+    "exists": true,
+    "bytes": 312690,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "rows": 41088,
+    "columns": 28,
+    "schema": {
+      "id": "int64",
+      "store": "int64",
+      "day_of_week": "int64",
+      "date": "timestamp[ns]",
+      "open": "int8",
+      "promo": "int64",
+      "state_holiday": "string",
+      "school_holiday": "int64",
+      "open_imputed": "bool",
+      "open_imputation_method": "string",
+      "store_type": "string",
+      "assortment": "string",
+      "competition_distance": "double",
+      "competition_open_since_month": "int64",
+      "competition_open_since_year": "int64",
+      "promo2": "int64",
+      "promo2_since_week": "int64",
+      "promo2_since_year": "int64",
+      "promo_interval": "string",
+      "competition_distance_imputed": "bool",
+      "competition_open_since_year_original": "int64",
+      "competition_open_since_month_original": "int64",
+      "competition_year_anomaly": "bool",
+      "competition_open_invalid": "bool",
+      "competition_open_unknown": "bool",
+      "promo2_applicable": "bool",
+      "promo2_information_invalid": "bool",
+      "state": "string"
+    },
+    "pandas_load_verified": true
+  },
+  {
+    "path": "data/processed/rossmann_store_clean.parquet",
+    "exists": true,
+    "bytes": 28446,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "rows": 1115,
+    "columns": 19,
+    "schema": {
+      "store": "int64",
+      "store_type": "string",
+      "assortment": "string",
+      "competition_distance": "double",
+      "competition_open_since_month": "int64",
+      "competition_open_since_year": "int64",
+      "promo2": "int64",
+      "promo2_since_week": "int64",
+      "promo2_since_year": "int64",
+      "promo_interval": "string",
+      "competition_distance_imputed": "bool",
+      "competition_open_since_year_original": "int64",
+      "competition_open_since_month_original": "int64",
+      "competition_year_anomaly": "bool",
+      "competition_open_invalid": "bool",
+      "competition_open_unknown": "bool",
+      "promo2_applicable": "bool",
+      "promo2_information_invalid": "bool",
+      "state": "string"
+    },
+    "pandas_load_verified": true
+  },
+  {
+    "path": "data/processed/sales_clean.parquet",
+    "exists": true,
+    "bytes": 65372856,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 6103254,
+    "columns": 32,
+    "schema": {
+      "store": "int64",
+      "date": "timestamp[ns]",
+      "state": "string",
+      "category_id": "string",
+      "open": "int64",
+      "promo": "int64",
+      "discount_pct": "double",
+      "demand_eur": "int64",
+      "units_demand": "int64",
+      "stock_start": "int64",
+      "units_delivered": "int64",
+      "units_sold": "int64",
+      "stock_end": "int64",
+      "is_stockout": "int64",
+      "temp_c": "double",
+      "rain_mm": "double",
+      "is_rainy": "int64",
+      "record_restored": "bool",
+      "record_incomplete": "bool",
+      "discount_recovery_method": "string",
+      "discount_imputed": "bool",
+      "negative_units_repaired": "bool",
+      "temp_c_upstream_original": "double",
+      "rain_mm_upstream_original": "double",
+      "is_rainy_upstream_original": "double",
+      "weather_refreshed": "bool",
+      "demand_not_observed": "bool",
+      "observed_sales_censored": "bool",
+      "invalid_target": "bool",
+      "exclude_from_demand_training": "bool",
+      "eligible_for_units_demand_training": "bool",
+      "genuine_zero_demand": "bool"
+    },
+    "pandas_load_verified": true
+  },
+  {
+    "path": "data/processed/cleaning_log.csv",
+    "exists": true,
+    "bytes": 3923,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 21,
+    "columns": 7
+  },
+  {
+    "path": "data/processed/part_a_initial_profile.csv",
+    "exists": true,
+    "bytes": 6705,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "rows": 31,
+    "columns": 13
+  },
+  {
+    "path": "data/processed/part_a_quality_summary.csv",
+    "exists": true,
+    "bytes": 748,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "rows": 28,
+    "columns": 3
+  },
+  {
+    "path": "data/processed/part_a_quality_summary.json",
+    "exists": true,
+    "bytes": 2538,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "data/processed/part_a_seven_dimensions.csv",
+    "exists": true,
+    "bytes": 1098,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "rows": 7,
+    "columns": 7
+  },
+  {
+    "path": "data/processed/rossmann_missing_date_gaps.csv",
+    "exists": true,
+    "bytes": 29847,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "rows": 361,
+    "columns": 6
+  },
+  {
+    "path": "data/processed/error_reconciliation.csv",
+    "exists": true,
+    "bytes": 986,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 5,
+    "columns": 12
+  },
+  {
+    "path": "data/processed/sales_missing_days_audit.csv",
+    "exists": true,
+    "bytes": 53827,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 500,
+    "columns": 6
+  },
+  {
+    "path": "data/processed/part_b_initial_profile.json",
+    "exists": true,
+    "bytes": 62837,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "data/processed/part_b_quality_summary.csv",
+    "exists": true,
+    "bytes": 1476,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 51,
+    "columns": 3
+  },
+  {
+    "path": "data/processed/part_b_quality_summary.json",
+    "exists": true,
+    "bytes": 9179,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "data/processed/part_b_final_validation.json",
+    "exists": true,
+    "bytes": 3099,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "data/processed/weather_lineage_audit.csv",
+    "exists": true,
+    "bytes": 464009,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 11120,
+    "columns": 9
+  },
+  {
+    "path": "data/processed/quarantine.parquet",
+    "exists": true,
+    "bytes": 8311,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 0,
+    "columns": 18,
+    "schema": {
+      "store": "int32",
+      "date": "timestamp[ns]",
+      "state": "null",
+      "category_id": "null",
+      "open": "int8",
+      "promo": "int8",
+      "discount_pct": "double",
+      "demand_eur": "int64",
+      "units_demand": "int64",
+      "stock_start": "int64",
+      "units_delivered": "int64",
+      "units_sold": "int64",
+      "stock_end": "int64",
+      "is_stockout": "int8",
+      "temp_c": "double",
+      "rain_mm": "double",
+      "is_rainy": "int8",
+      "quarantine_reason": "null"
+    },
+    "pandas_load_verified": true
+  },
+  {
+    "path": "data/processed/quarantine_audit.csv",
+    "exists": true,
+    "bytes": 42,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 0,
+    "columns": 4
+  },
+  {
+    "path": "data/processed/unresolved_errors.csv",
+    "exists": true,
+    "bytes": 51,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "rows": 0,
+    "columns": 6
+  },
+  {
+    "path": "cleaning/reports/pytest_results.xml",
+    "exists": true,
+    "bytes": 6350,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "cleaning/reports/pytest_output.txt",
+    "exists": true,
+    "bytes": 6513,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "cleaning/reports/execution_manifest.json",
+    "exists": true,
+    "bytes": 29268,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS"
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A00_missing_values.png",
+    "exists": true,
+    "bytes": 69641,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A01.png",
+    "exists": true,
+    "bytes": 70326,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A02.png",
+    "exists": true,
+    "bytes": 55400,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A03.png",
+    "exists": true,
+    "bytes": 76257,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A04.png",
+    "exists": true,
+    "bytes": 53917,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A05.png",
+    "exists": true,
+    "bytes": 74159,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A06.png",
+    "exists": true,
+    "bytes": 56806,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A07.png",
+    "exists": true,
+    "bytes": 63732,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A08.png",
+    "exists": true,
+    "bytes": 54167,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A09.png",
+    "exists": true,
+    "bytes": 59866,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A10.png",
+    "exists": true,
+    "bytes": 56830,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A11.png",
+    "exists": true,
+    "bytes": 47618,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A12.png",
+    "exists": true,
+    "bytes": 55564,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A13_seven_dimensions.png",
+    "exists": true,
+    "bytes": 82402,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_a\\A14_final_validation.png",
+    "exists": true,
+    "bytes": 62447,
+    "readable": true,
+    "provenance": "KAGGLE",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B01.png",
+    "exists": true,
+    "bytes": 52997,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B02.png",
+    "exists": true,
+    "bytes": 53199,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B03.png",
+    "exists": true,
+    "bytes": 52241,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B04.png",
+    "exists": true,
+    "bytes": 53548,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B05.png",
+    "exists": true,
+    "bytes": 50152,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B06.png",
+    "exists": true,
+    "bytes": 72714,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B07.png",
+    "exists": true,
+    "bytes": 63629,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B08.png",
+    "exists": true,
+    "bytes": 50572,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B09.png",
+    "exists": true,
+    "bytes": 58874,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B09_reconciliation.png",
+    "exists": true,
+    "bytes": 61294,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B10_recovery.png",
+    "exists": true,
+    "bytes": 64591,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  },
+  {
+    "path": "cleaning\\figures\\part_b_real\\B11_training_eligibility.png",
+    "exists": true,
+    "bytes": 57957,
+    "readable": true,
+    "provenance": "REAL or combined KAGGLE+REAL",
+    "validation_status": "PASS",
+    "pixels": [
+      2200,
+      1056
+    ]
+  }
+]

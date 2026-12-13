@@ -11,3 +11,12 @@ A09,Promo2 structural missingness (stores),Preserve not-applicable values and ap
 A10,PromoInterval spelling (stores),Sept -> Sep; validate month tokens,106,106,0,Equivalent month abbreviation; same schedule
 A11,Missing test Open,Historical store weekday/holiday majority; deterministic fallback,11,11,0,"Uses training opening patterns, never future Sales"
 A12,"Duplicate, domain and integrity checks",Unique keys and validated many-to-one joins; fail on invalid values,0,0,0,Joins preserve row count; no duplicate or invalid observations found
+B01,duplicate_row,"Remove redundant exact copies, repeat after normalization",1000,1000,0,Preserve legitimate observations; quarantine conflicting keys
+B02,category_label,"Canonicalize case, whitespace and separators",2000,2000,0,No fuzzy category changes; unknown labels quarantined
+B03,missing_day,Anti-join authoritative upstream keys and restore verified fields,500,500,0,Natural historical gaps are not injection errors; absent sources remain incomplete
+B04,missing_discount,Restore verified original upstream discount; promo-only median then sensitivity midpoint fallback,1000,1000,0,Percentage points; source context checked; no temporal aggregate is needed for exact recovery
+B05,negative_units,"Verify authoritative inventory and cross-check stock balance and min(available, demand)",200,200,0,Contradictory inventory blocks recovery; never clip negative targets
+B06,Stockout sales training eligibility,Preserve stockouts; exclude censored observed sales targets,112889,112889,112889,Synthetic units_demand is not censored; use separate target eligibility
+B07,Business-key conflicts and unknown categories,Quarantine unsupported records,0,1000,0,Exact duplicate removal and canonical-key validation; all quarantine rows remain auditable
+B08,Final validation,"Check all domains, balances, foreign keys and training flags",0,0,0,No invalid records accepted in clean main data; incomplete restored rows explicitly excluded
+B09,Delivered weather differs from authoritative weather,Join verified Member 1 weather on state/date; retain original weather columns,6084083,6084083,0,Delivered merge used a placeholder; source input unchanged; original values retained with weather_refreshed flag

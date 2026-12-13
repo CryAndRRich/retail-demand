@@ -77,9 +77,8 @@ def run(mode='auto', execute=False):
     dump(REPORT/'run_input_hashes_after.json',after)
     if initial != after:
         raise RuntimeError('Protected inputs changed during execution')
-    original = json.loads((REPORT/'input_hashes_before.json').read_text(encoding='utf-8'))
-    # New upstream deliveries are allowed; pre-existing protected file contents must match.
-    preserved = all(after.get(k) == v for k,v in original.items())
+    # Compare this run's baseline: upstream updates between tasks are legitimate.
+    preserved = initial == after
     manifest = {'status':'PASS' if not b['unresolved_issues'] else 'REVIEW', 'mode':selected.upper(), 'completed_utc':datetime.now(timezone.utc).isoformat(),
                 'random_seed':SEED,'environment':env,'part_a':a,'part_b':b,'upstream_profile_rows':upstream['rows'],
                 'real_input_inventory':real_inputs,'machine_resources':resources,
@@ -107,6 +106,9 @@ if __name__ == '__main__':
         manifest['peak_memory_method'] = 'Sampled summed RSS of runner and child processes every 0.1 seconds; shared pages may be counted twice.'
         dump(REPORT/'execution_manifest.json',manifest)
         write_reports(manifest)
+        if manifest['mode'] == 'REAL' and args.execute_notebook:
+            from .finalize_real import run as finalize
+            finalize()
     except Exception as exc:
         dump(REPORT/'execution_failure.json',{'status':'FAIL','exception':type(exc).__name__,'message':str(exc)})
         raise

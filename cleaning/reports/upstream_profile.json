@@ -65,14 +65,14 @@
     "closed_positive_demand": 0
   },
   "upstream_availability": {
-    "sales_synthetic_raw.parquet": false,
-    "injected_errors.csv": false,
-    "inventory_daily.parquet": false,
-    "supplier.csv": false,
-    "weather_daily.parquet": false
+    "sales_synthetic_raw.parquet": true,
+    "injected_errors.csv": true,
+    "inventory_daily.parquet": true,
+    "supplier.csv": true,
+    "weather_daily.parquet": true
   },
   "schema_discrepancies": [
     "Date is text YYYY-MM-DD upstream, converted to timestamp in cleaned outputs.",
-    "DATA_DICTIONARY contains only Member 2 fields; stock/weather definitions sourced from WORK_SPLIT."
+    "Latest delivered dictionary and upstream code are preserved verbatim in reports/upstream_sources; original root documents were not overwritten."
   ]
 }

@@ -1,38 +1,41 @@
-?? cleaning/.gitignore
-?? cleaning/Cleaning.ipynb
-?? cleaning/README.md
-?? cleaning/__init__.py
-?? cleaning/audit.py
-?? cleaning/config.py
-?? cleaning/figures/
-?? cleaning/inspect_inputs.py
-?? cleaning/mock_generator.py
-?? cleaning/notebook.py
-?? cleaning/part_a_cleaning.py
-?? cleaning/part_b_cleaning.py
-?? cleaning/quality_checks.py
-?? cleaning/reporting.py
-?? cleaning/reports/
-?? cleaning/requirements.lock.txt
-?? cleaning/requirements.txt
-?? cleaning/run_all.py
-?? cleaning/run_part_a.py
-?? cleaning/run_part_b.py
-?? cleaning/tests/
-?? cleaning/verify_deliverables.py
-?? cleaning/visualization.py
-?? data/processed/cleaning_log.csv
-?? data/processed/cleaning_log_part_a.csv
-?? data/processed/mock_member5/
-?? data/processed/part_a_initial_profile.csv
-?? data/processed/part_a_quality_summary.csv
-?? data/processed/part_a_quality_summary.json
-?? data/processed/part_a_seven_dimensions.csv
-?? data/processed/rossmann_clean.parquet
-?? data/processed/rossmann_missing_date_gaps.csv
-?? data/processed/rossmann_potential_anomalies.json
-?? data/processed/rossmann_store_audit.csv
-?? data/processed/rossmann_store_clean.parquet
-?? data/processed/rossmann_test_clean.parquet
-?? data/processed/rossmann_test_open_audit.csv
-?? data/synthetic/mock_member5/
+ M cleaning/Cleaning.ipynb
+ M cleaning/README.md
+ M cleaning/mock_generator.py
+ M cleaning/reporting.py
+ M cleaning/reports/MEMBER5_COMPLETION_REPORT.md
+ M cleaning/reports/environment.json
+ M cleaning/reports/execution_manifest.json
+ M cleaning/reports/final_verification.json
+ M cleaning/reports/git_status_final.txt
+ M cleaning/reports/input_hashes_after.json
+ M cleaning/reports/pytest_output.txt
+ M cleaning/reports/pytest_results.xml
+ M cleaning/reports/upstream_profile.json
+ M cleaning/requirements.lock.txt
+ M cleaning/run_all.py
+ M cleaning/tests/test_part_b.py
+ M data/processed/cleaning_log.csv
+ M data/processed/part_a_quality_summary.json
+?? cleaning/figures/part_b_real/
+?? cleaning/finalize_real.py
+?? cleaning/real_reporting.py
+?? cleaning/reports/deliverable_inventory.csv
+?? cleaning/reports/deliverable_inventory.json
+?? cleaning/reports/member5_checklist.csv
+?? cleaning/reports/notebook_execution_context.json
+?? cleaning/reports/real_input_inventory.json
+?? cleaning/reports/run_input_hashes_after.json
+?? cleaning/reports/run_input_hashes_before.json
+?? data/processed/cleaning_log_part_b.csv
+?? data/processed/error_detection_audit.csv
+?? data/processed/error_reconciliation.csv
+?? data/processed/part_b_final_validation.json
+?? data/processed/part_b_initial_profile.json
+?? data/processed/part_b_quality_summary.csv
+?? data/processed/part_b_quality_summary.json
+?? data/processed/quarantine.parquet
+?? data/processed/quarantine_audit.csv
+?? data/processed/sales_clean.parquet
+?? data/processed/sales_missing_days_audit.csv
+?? data/processed/unresolved_errors.csv
+?? data/processed/weather_lineage_audit.csv

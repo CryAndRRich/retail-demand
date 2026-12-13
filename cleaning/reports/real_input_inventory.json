@@ -1,0 +1,334 @@
+{
+  "weather_daily.parquet": {
+    "path": "data\\synthetic\\weather_daily.parquet",
+    "bytes": 39376,
+    "rows": 11304,
+    "columns": 5,
+    "schema": {
+      "state": "object",
+      "date": "object",
+      "temp_c": "float64",
+      "rain_mm": "float64",
+      "is_rainy": "int8"
+    },
+    "missing_counts": {
+      "state": 0,
+      "date": 0,
+      "temp_c": 0,
+      "rain_mm": 0,
+      "is_rainy": 0
+    },
+    "missing_percent": {
+      "state": 0.0,
+      "date": 0.0,
+      "temp_c": 0.0,
+      "rain_mm": 0.0,
+      "is_rainy": 0.0
+    },
+    "negative_counts": {
+      "temp_c": 1258,
+      "rain_mm": 0,
+      "is_rainy": 0
+    },
+    "minimum": {
+      "state": "BE",
+      "date": "2013-01-01",
+      "temp_c": -10.0,
+      "rain_mm": 0.0,
+      "is_rainy": 0
+    },
+    "maximum": {
+      "state": "TH",
+      "date": "2015-07-31",
+      "temp_c": 27.5,
+      "rain_mm": 38.8,
+      "is_rainy": 1
+    },
+    "numeric_mean": {
+      "temp_c": 9.29952229299363,
+      "rain_mm": 2.6238057324840764,
+      "is_rainy": 0.3766808209483369
+    },
+    "categorical_values": {
+      "state": [
+        "BE",
+        "BW",
+        "BY",
+        "HB,NI",
+        "HE",
+        "HH",
+        "NW",
+        "RP",
+        "SH",
+        "SN",
+        "ST",
+        "TH"
+      ],
+      "is_rainy": [
+        "0",
+        "1"
+      ]
+    },
+    "exact_duplicates": 0,
+    "duplicate_business_keys": 0
+  },
+  "supplier.csv": {
+    "path": "data\\synthetic\\supplier.csv",
+    "bytes": 282,
+    "rows": 6,
+    "columns": 5,
+    "schema": {
+      "supplier_id": "object",
+      "category_id": "object",
+      "lead_time_mean_days": "int64",
+      "lead_time_std_days": "float64",
+      "late_delivery_prob": "float64"
+    },
+    "missing_counts": {
+      "supplier_id": 0,
+      "category_id": 0,
+      "lead_time_mean_days": 0,
+      "lead_time_std_days": 0,
+      "late_delivery_prob": 0
+    },
+    "missing_percent": {
+      "supplier_id": 0.0,
+      "category_id": 0.0,
+      "lead_time_mean_days": 0.0,
+      "lead_time_std_days": 0.0,
+      "late_delivery_prob": 0.0
+    },
+    "negative_counts": {
+      "lead_time_mean_days": 0,
+      "lead_time_std_days": 0,
+      "late_delivery_prob": 0
+    },
+    "minimum": {
+      "supplier_id": "SUP01",
+      "category_id": "baby_care",
+      "lead_time_mean_days": 2,
+      "lead_time_std_days": 0.82,
+      "late_delivery_prob": 0.05
+    },
+    "maximum": {
+      "supplier_id": "SUP06",
+      "category_id": "skin_care_cosmetics",
+      "lead_time_mean_days": 6,
+      "lead_time_std_days": 0.82,
+      "late_delivery_prob": 0.05
+    },
+    "numeric_mean": {
+      "lead_time_mean_days": 3.8333333333333335,
+      "lead_time_std_days": 0.82,
+      "late_delivery_prob": 0.049999999999999996
+    },
+    "categorical_values": {
+      "supplier_id": [
+        "SUP01",
+        "SUP02",
+        "SUP03",
+        "SUP04",
+        "SUP05",
+        "SUP06"
+      ],
+      "category_id": [
+        "baby_care",
+        "food_drinks",
+        "hair_body_care",
+        "health_vitamins",
+        "household_cleaning",
+        "skin_care_cosmetics"
+      ]
+    },
+    "exact_duplicates": 0,
+    "duplicate_business_keys": 0
+  },
+  "category_master.csv": {
+    "path": "data\\synthetic\\category_master.csv",
+    "bytes": 395,
+    "rows": 6,
+    "columns": 8,
+    "schema": {
+      "category_id": "object",
+      "sales_share": "float64",
+      "avg_unit_price_eur": "float64",
+      "shelf_life_days": "int64",
+      "is_perishable": "int64",
+      "weather_sensitivity": "object",
+      "promo_sensitivity": "object",
+      "lead_time_mean_days": "int64"
+    },
+    "missing_counts": {
+      "category_id": 0,
+      "sales_share": 0,
+      "avg_unit_price_eur": 0,
+      "shelf_life_days": 0,
+      "is_perishable": 0,
+      "weather_sensitivity": 0,
+      "promo_sensitivity": 0,
+      "lead_time_mean_days": 0
+    },
+    "missing_percent": {
+      "category_id": 0.0,
+      "sales_share": 0.0,
+      "avg_unit_price_eur": 0.0,
+      "shelf_life_days": 0.0,
+      "is_perishable": 0.0,
+      "weather_sensitivity": 0.0,
+      "promo_sensitivity": 0.0,
+      "lead_time_mean_days": 0.0
+    },
+    "negative_counts": {
+      "sales_share": 0,
+      "avg_unit_price_eur": 0,
+      "shelf_life_days": 0,
+      "is_perishable": 0,
+      "lead_time_mean_days": 0
+    },
+    "minimum": {
+      "category_id": "baby_care",
+      "sales_share": 0.1,
+      "avg_unit_price_eur": 2.5,
+      "shelf_life_days": 120,
+      "is_perishable": 0,
+      "weather_sensitivity": "high",
+      "promo_sensitivity": "high",
+      "lead_time_mean_days": 2
+    },
+    "maximum": {
+      "category_id": "skin_care_cosmetics",
+      "sales_share": 0.25,
+      "avg_unit_price_eur": 8.0,
+      "shelf_life_days": 1095,
+      "is_perishable": 1,
+      "weather_sensitivity": "medium",
+      "promo_sensitivity": "medium",
+      "lead_time_mean_days": 6
+    },
+    "numeric_mean": {
+      "sales_share": 0.16666666666666666,
+      "avg_unit_price_eur": 5.0,
+      "shelf_life_days": 535.8333333333334,
+      "is_perishable": 0.16666666666666666,
+      "lead_time_mean_days": 3.8333333333333335
+    },
+    "categorical_values": {
+      "category_id": [
+        "baby_care",
+        "food_drinks",
+        "hair_body_care",
+        "health_vitamins",
+        "household_cleaning",
+        "skin_care_cosmetics"
+      ]
+    },
+    "exact_duplicates": 0,
+    "duplicate_business_keys": 0
+  },
+  "injected_errors.csv": {
+    "path": "data\\synthetic\\injected_errors.csv",
+    "bytes": 451,
+    "rows": 5,
+    "columns": 3,
+    "schema": {
+      "error_type": "object",
+      "rows_affected": "int64",
+      "description": "object"
+    },
+    "missing_counts": {
+      "error_type": 0,
+      "rows_affected": 0,
+      "description": 0
+    },
+    "missing_percent": {
+      "error_type": 0.0,
+      "rows_affected": 0.0,
+      "description": 0.0
+    },
+    "negative_counts": {
+      "rows_affected": 0
+    },
+    "minimum": {
+      "error_type": "category_label",
+      "rows_affected": 200,
+      "description": "Exact copy of a row, placed next to the original"
+    },
+    "maximum": {
+      "error_type": "negative_units",
+      "rows_affected": 2000,
+      "description": "units_sold written with a minus sign (open days with units_sold > 0)"
+    },
+    "numeric_mean": {
+      "rows_affected": 940.0
+    },
+    "categorical_values": {
+      "error_type": [
+        "category_label",
+        "duplicate_row",
+        "missing_day",
+        "missing_discount",
+        "negative_units"
+      ]
+    },
+    "exact_duplicates": 0,
+    "duplicate_business_keys": 0
+  },
+  "sales_synthetic_raw.parquet": {
+    "path": "data\\synthetic\\sales_synthetic_raw.parquet",
+    "bytes": 57893416,
+    "rows": 6103754,
+    "columns": 17,
+    "schema": {
+      "store": "int32",
+      "date": "string",
+      "state": "string",
+      "category_id": "string",
+      "open": "int8",
+      "promo": "int8",
+      "discount_pct": "double",
+      "demand_eur": "int64",
+      "units_demand": "int64",
+      "stock_start": "int64",
+      "units_delivered": "int64",
+      "units_sold": "int64",
+      "stock_end": "int64",
+      "is_stockout": "int8",
+      "temp_c": "double",
+      "rain_mm": "double",
+      "is_rainy": "int8"
+    }
+  },
+  "inventory_daily.parquet": {
+    "path": "data\\synthetic\\inventory_daily.parquet",
+    "bytes": 41010359,
+    "rows": 6103254,
+    "columns": 9,
+    "schema": {
+      "store": "int32",
+      "date": "string",
+      "category_id": "string",
+      "stock_start": "int64",
+      "units_delivered": "int64",
+      "units_demand": "int64",
+      "units_sold": "int64",
+      "stock_end": "int64",
+      "is_stockout": "int8"
+    }
+  },
+  "sales_category_daily.parquet": {
+    "path": "data\\synthetic\\sales_category_daily.parquet",
+    "bytes": 21422049,
+    "rows": 6103254,
+    "columns": 8,
+    "schema": {
+      "store": "int32",
+      "date": "large_string",
+      "open": "int8",
+      "category_id": "large_string",
+      "promo": "int8",
+      "discount_pct": "double",
+      "demand_eur": "int64",
+      "units_demand": "int64"
+    }
+  }
+}

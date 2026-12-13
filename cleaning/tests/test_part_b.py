@@ -257,3 +257,13 @@ def test_streaming_median_exact_even_sample(master,tmp_path):
     medians = streaming_discount_medians(path,master)
     assert medians['baby_care'] == 15.
     assert medians['health_vitamins'] == 7.5
+
+def test_mock_inventory_respects_closed_day_delivery_contract(master):
+    days = pd.date_range('2014-01-01',periods=140)
+    open_ = (days.dayofweek != 6).astype(int)
+    sales = pd.DataFrame({'store':1,'category_id':'health_vitamins','date':days,'open':open_,
+                         'promo':0,'discount_pct':0.,'units_demand':100*open_,'demand_eur':800*open_})
+    inventory = simulate_inventory(sales,master)
+    assert inventory.loc[inventory.open.eq(0),'units_delivered'].eq(0).all()
+    assert inventory.units_delivered.sum() > 0
+    assert inventory.stock_start.iloc[1:].reset_index(drop=True).equals(inventory.stock_end.iloc[:-1].reset_index(drop=True))
