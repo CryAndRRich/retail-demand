@@ -4,10 +4,10 @@ Generated 2026-11-10 11:33 by `python -m eda.run_eda `
 
 | Input | Path |
 |---|---|
-| raw_dir | `/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/raw` |
-| synthetic_dir | `/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/synthetic` |
-| processed_dir | `/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/processed` |
-| figures_dir | `/Users/minhduc/PycharmProjects/PythonProject/retail-demand/eda/figures` |
+| raw_dir | `data/raw` |
+| synthetic_dir | `data/synthetic` |
+| processed_dir | `data/processed` |
+| figures_dir | `eda/figures` |
 
 Benchmarks: –
 

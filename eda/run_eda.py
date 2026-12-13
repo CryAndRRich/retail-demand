@@ -53,6 +53,12 @@ def parse_args(argv=None) -> argparse.Namespace:
     return ap.parse_args(argv)
 
 
+def _repo_path(path: Path) -> str:
+    """Path relative to the repo root (no personal folder names in the report)."""
+    path = Path(path).resolve()
+    return path.relative_to(C.REPO_ROOT).as_posix() if _inside(path, C.REPO_ROOT) else str(path)
+
+
 def _inside(child: Path, parent: Path) -> bool:
     try:
         child.resolve().relative_to(parent.resolve())
@@ -183,7 +189,7 @@ def run(args) -> int:
         "sample_stores": args.sample_stores,
         "reference_source": reference_source,
         "upstream_files_found": sorted(up),
-        **{k: str(v) for k, v in paths.items()},
+        **{k: _repo_path(v) for k, v in paths.items()},
     }
     out = write_reports(paths["report_path"], meta, checks_df, quality_df, injected_cmp,
                         metrics, kaggle_res, reg.records)

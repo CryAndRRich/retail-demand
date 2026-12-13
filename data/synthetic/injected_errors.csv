@@ -1,0 +1,6 @@
+error_type,rows_affected,description
+duplicate_row,1000,"Exact copy of a row, placed next to the original"
+category_label,2000,"category_id written as 'Baby Care', 'baby care ' or 'BABY_CARE' instead of 'baby_care' (one third each)"
+missing_day,500,Store x category x day row removed (open days only)
+missing_discount,1000,discount_pct empty on an open promo day
+negative_units,200,units_sold written with a minus sign (open days with units_sold > 0)

@@ -7,11 +7,11 @@
     "sample_stores": null,
     "reference_source": "–",
     "upstream_files_found": [],
-    "raw_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/raw",
-    "synthetic_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/synthetic",
-    "processed_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/data/processed",
-    "figures_dir": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/eda/figures",
-    "report_path": "/Users/minhduc/PycharmProjects/PythonProject/retail-demand/eda/REALISM_REPORT.md"
+    "raw_dir": "data/raw",
+    "synthetic_dir": "data/synthetic",
+    "processed_dir": "data/processed",
+    "figures_dir": "eda/figures",
+    "report_path": "eda/REALISM_REPORT.md"
   },
   "summary": [],
   "checks": [],

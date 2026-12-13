@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import config as C
+
 ICON = {"PASS": "✅ PASS", "WARN": "⚠️ WARN", "FAIL": "❌ FAIL", "INFO": "ℹ️ INFO"}
 
 
@@ -143,7 +145,7 @@ def write_reports(report_path: Path, meta: dict, checks: pd.DataFrame,
     if figures:
         md.append("## 4. Figures\n")
         md.append("| # | File | Question | What it shows |\n|---|---|---|---|")
-        fig_dir = Path(meta["figures_dir"])
+        fig_dir = C.REPO_ROOT / meta["figures_dir"]
         for f in figures:
             rel = os.path.relpath(fig_dir / f.path.name, report_path.parent)
             md.append(f"| {f.number} | [{f.path.name}]({rel}) | {f.question} | {f.caption} |")

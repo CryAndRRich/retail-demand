@@ -37,7 +37,7 @@ Part B also starts early. If only Member 2's `sales_category_daily.parquet` exis
 | `quality.py` | Data quality checks (lecture 4.1 dimensions), schema checks, injected errors vs detected |
 | `kaggle_eda.py` | Part A: overview, trend, seasonality, ACF/PACF, decomposition, spikes, comparisons |
 | `realism.py` | Part B: about 43 realism checks, graded PASS / WARN / FAIL |
-| `report.py` | Writes `REALISM_REPORT.md` + `.json` (+ `_checks.csv`, `_quality.csv`, git-ignored by the `*.csv` rule) |
+| `report.py` | Writes `REALISM_REPORT.md` + `.json` (+ `_checks.csv`, `_quality.csv`, git-ignored) |
 | `mock_data.py` | Mock upstream files with the exact WORK_SPLIT names and columns (dry run only) |
 | `config.py` | Fixed settings, file schemas, frozen Kaggle benchmarks, all thresholds |
 | `figures/` | `fig01_...png` to `figNN_...png`, numbered in run order |
