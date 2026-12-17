@@ -23,7 +23,7 @@
 | category_id | text | - | the 6 values of `category_master.csv` | One row per category for each store-day |
 | promo | int (0/1) | - | 0 or 1 | From `train.csv` `Promo` |
 | discount_pct | float | % of price | 0 when promo = 0; with promo = 1: high 20-30, medium 10-20, low 5-10 | Random uniform in the range of the category's `promo_sensitivity` (seed 42), 1 decimal |
-| demand_eur | int | € | >= 0; 0 on closed days; the 6 categories sum to `Sales` | `Sales` split by `sales_share` x seasonal factor x noise x promo boost, whole euros (see `data_generation/README.md`) |
+| demand_eur | int | € | >= 0; 0 on closed days; the 6 categories sum to `Sales` | `Sales` split by `sales_share` x seasonal factor x noise x promo boost, whole euros (see `retail_demand/data/products.py`) |
 | units_demand | int | units | >= 0; 0 on closed days | `round(demand_eur / avg_unit_price_eur)`. Real demand: not limited by stock |
 
 ## weather_daily.parquet - one row per state x date, 11,304 rows
@@ -54,7 +54,7 @@
 | date | text | `YYYY-MM-DD` | 2013-01-01 - 2015-07-31 | Same rows as `sales_category_daily.parquet` |
 | category_id | text | - | the 6 values of `category_master.csv` | Same rows as `sales_category_daily.parquet` |
 | stock_start | int | units | >= 0 | Stock in the morning, before the delivery = `stock_end` of the previous day with records. First day: 14 x average daily demand of the first 28 days |
-| units_delivered | int | units | >= 0; 0 on closed days | Monday order (order-up-to rule, see `data_generation/README.md`) arriving after the real lead time; moved to the next open day if it falls on a closed day |
+| units_delivered | int | units | >= 0; 0 on closed days | Monday order (order-up-to rule, see `retail_demand/data/supply_chain.py`) arriving after the real lead time; moved to the next open day if it falls on a closed day |
 | units_demand | int | units | >= 0 | Copied from `sales_category_daily.parquet`. Real demand, not limited by stock |
 | units_sold | int | units | 0 - `units_demand` | `min(units_demand, stock_start + units_delivered)` |
 | stock_end | int | units | >= 0 | `stock_start + units_delivered - units_sold` |
@@ -75,5 +75,58 @@ Planned errors are in this file on purpose (see `injected_errors.csv`): `discoun
 | Column | Type | Unit | Valid range | How it is generated |
 |:---|:---|:---|:---|:---|
 | error_type | text | - | duplicate_row, category_label, missing_day, missing_discount, negative_units | Error table in `docs/WORK_SPLIT.md` |
-| rows_affected | int | rows | 200 - 2,000 | Rows changed, added (duplicate_row) or removed (missing_day) by `data_generation/merge.py` |
+| rows_affected | int | rows | 200 - 2,000 | Rows changed, added (duplicate_row) or removed (missing_day) by `retail_demand/data/merge.py` |
 | description | text | - | - | How the error was made |
+
+## rossmann_clean.parquet - cleaned Kaggle train.csv joined with store.csv, 1,017,209 rows
+
+Columns of `train.csv` and `store.csv` in snake_case (`store`, `date`, `sales`, `customers`, `open`, `promo`, `state_holiday`, `school_holiday`, `store_type`, `assortment`, `competition_*`, `promo2*`, `promo_interval`), plus `state` and these flags. Steps A01-A12 in `cleaning_log.csv`.
+
+| Column | Type | Unit | Valid range | How it is made |
+|:---|:---|:---|:---|:---|
+| demand_not_observed | int (0/1) | - | 0 or 1 | 1 on closed days: Sales 0 is not demand |
+| open_zero_sales | int (0/1) | - | 0 or 1 | 1 when the store is open but Sales = 0 (54 rows) |
+| days_missing | int | days | 0 - 184 | Days without a record for the store (180 stores miss 2014-07-01..12-31, 1 store misses 1 day) |
+| competition_distance_imputed | int (0/1) | - | 0 or 1 | 1 when the distance was empty and filled with the median |
+| competition_open_unknown | int (0/1) | - | 0 or 1 | 1 when the competitor opening date is empty |
+
+## sales_clean.parquet - cleaned synthetic table, 6,103,254 rows
+
+The 17 columns of `sales_synthetic_raw.parquet` after steps B01-B06 in `cleaning_log.csv`, plus these flags:
+
+| Column | Type | Unit | Valid range | How it is made |
+|:---|:---|:---|:---|:---|
+| inventory_missing | int (0/1) | - | 0 or 1 | 1 on rows rebuilt for a missing day: demand from Kaggle Sales minus the other 5 categories, stock columns left empty |
+| discount_imputed | int (0/1) | - | 0 or 1 | 1 when an empty discount was filled with the store-category median of promo-day discounts |
+| units_sold_fixed | int (0/1) | - | 0 or 1 | 1 when a negative `units_sold` was turned positive and the stock balance then held |
+| label_fixed | int (0/1) | - | 0 or 1 | 1 when the category label was trimmed / lower-cased back to one of the 6 ids |
+
+## features.parquet - model table, one row per store x category x open day, 5,066,352 rows
+
+Built by `retail_demand/features.py` (`data/processed/`, not in git). `future.parquet` has the same columns for the 14 days after 2015-07-31 (856 stores in Kaggle `test.csv`, demand empty).
+All demand features use only days up to t - 14 (forecast horizon 14 days) and skip stockout days (censored demand).
+
+| Column | Type | Unit | Valid range | How it is made |
+|:---|:---|:---|:---|:---|
+| target | float | units | >= 0 | `units_demand` of the day |
+| train_ok | int (0/1) | - | 0 or 1 | 1 when the row can be a training target: no stockout and demand > 0 |
+| store, category, state, store_type, assortment, state_holiday | category | - | Kaggle / category values | Native LightGBM categoricals |
+| dow, day_of_month, week_of_year, month, day_of_year | float | - | calendar | From `date` |
+| days_to_christmas | float | days | 0 - 31 | Days until 25 December when 0-30, else 31 |
+| promo, discount_pct | float | -, % | 0/1, 0 - 30 | Promo plan (known in advance) |
+| promo_day_in_run | float | days | 0 - 5 | Day number inside the current promo run, 0 without promo |
+| promo_last_week, promo_next_week | float | - | 0 or 1 | Promo on the same weekday 7 days before / after |
+| school_holiday, holiday_yesterday, holiday_tomorrow | float | - | 0 or 1 | Holiday calendar |
+| holidays_this_week | float | days | 0 - 2 | Public holidays in the same calendar week |
+| closed_yesterday, closed_tomorrow | float | - | 0 or 1 | Opening plan |
+| days_since_reopen, days_before_closure | float | days | 0 - 14 (capped) | Distance to a closure of 3+ days (refurbishment) |
+| promo2_month | float | - | 0 or 1 | 1 when the month is in the store's `promo_interval` and Promo2 has started |
+| promo2_weeks | float | weeks | >= 0 | Weeks since Promo2 started |
+| log_competition_distance, competition_known, competition_open_months | float | log m, -, months | - | From store.csv |
+| price, is_perishable, shelf_life_days, weather_sensitivity, promo_sensitivity, lead_time | float | - | category table | Category attributes (sensitivity low/medium/high = 0/1/2) |
+| temp_normal, rain_normal | float | °C, share | - | State x month mean of temperature and rainy days, development period only (weather is not known 14 days ahead) |
+| lag_14, lag_21, lag_28, lag_35, lag_364 | float | units | >= 0 | Demand k days before (same weekday) |
+| roll_mean_7, roll_mean_28, roll_mean_91 | float | units | >= 0 | Mean demand of the window ending at t - 14 |
+| roll_std_28 | float | units | >= 0 | Std of demand, same 28-day window |
+| dow_mean_8w | float | units | >= 0 | Mean demand of the same weekday over 8 weeks ending at t - 14 |
+| promo_ratio_91 | float | ratio | > 0 | Mean promo-day demand / mean non-promo demand over 91 days ending at t - 14 |

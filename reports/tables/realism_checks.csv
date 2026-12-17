@@ -1,0 +1,44 @@
+group,check,status,value,benchmark,rule,detail
+consistency,6 categories add up to Kaggle Sales (store-day),PASS,0.9993,1.0,>= 99.9% of store-days within 1.0 EUR,max diff 5206.00 EUR
+consistency,zero demand when open = 0,PASS,0.0,0.0,share of closed rows with demand > 0 must be 0,
+temporal,weekly shape: store total vs Kaggle,PASS,0.0001,0.0,max |index diff| <= 0.08 and corr >= 0.95,corr 1.000
+temporal,weekly shape: every category vs Kaggle,PASS,0.0281,0.0,max |index diff| <= 0.08,worst health_vitamins
+temporal,promo uplift: store total vs Kaggle,PASS,0.3877,0.3877,|synthetic / Kaggle - 1| <= 25%,
+temporal,promo uplift positive in every category,PASS,0.3081,0.0,min uplift > 0,"baby care +35%, hair & body +44%, skin care +45%, household +35%, food & drinks +35%, vitamins +31%"
+temporal,promo uplift ordered by promo_sensitivity,PASS,0.135,0.0,high > medium > low,"high +44.3%, medium +35.0%, low +30.8%"
+temporal,December peak: store total vs Kaggle,PASS,1.2376,1.2376,|Dec index diff| <= 0.05,
+temporal,December peak present in every category,PASS,1.0926,1.05,every category Dec index > 1.05,
+temporal,ACF lags 1/7/14/28: store total vs Kaggle,PASS,0.0001,0.0,max |ACF diff| <= 0.15,
+temporal,ACF lags 1/7/14/28: each category vs Kaggle,PASS,0.2982,0.0,max |ACF diff| <= 0.3 (WARN only),
+temporal,Saturday / weekday ratio vs Kaggle,PASS,0.819,0.8191,|diff| <= 0.05,
+distribution,zero demand on open days,PASS,0.0001,0.0,<= 1% per category,Kaggle: 54 open days with 0 sales
+distribution,CV per store x category vs Kaggle store CV,PASS,1.1211,1.0,"synthetic CV / Kaggle CV in (0.8, 2.0)",Kaggle CV 0.264
+distribution,right skew and heavy tail (p99/p50) like Kaggle,PASS,2.8782,2.7931,skew > 0 and p99/p50 within 0.7-1.5x Kaggle,Kaggle skew 1.59
+artifacts,flatlines (>= 7 identical non-zero days),PASS,0.0,0.0,share of open rows <= 0.1%,
+artifacts,"impossible spikes (robust z > 10, outside December)",PASS,0.0001,0.0,share of open rows <= 0.1%,
+artifacts,not unnaturally smooth (diff-std / level-std),PASS,1.054,1.0395,>= 50% of Kaggle ratio,
+artifacts,constant store x category series,PASS,0.0,0.0,no series without variation,
+category,mean category shares match the table,PASS,0.004,0.0,max |share - table| <= 0.02,
+category,category shares stable month to month,WARN,0.0248,0.0,max std of monthly share <= 0.02,most variable: skin_care_cosmetics
+category,"seasonal share direction (skin care summer, vitamins winter, baby stable)",PASS,3.0,3.0,all 3 rules hold,
+weather,skin care share rises with temperature,PASS,0.7349,0.1,"corr(share, temp) >= 0.1",
+weather,skin care reacts to daily heat (within month),PASS,0.0782,0.05,within-month corr >= 0.05,
+weather,health & vitamins share rises with cold,PASS,-0.6766,-0.1,"corr(share, temp) <= -0.1",
+weather,health & vitamins share higher on rainy days,PASS,0.0005,0.0,rainy - dry > 0,
+weather,low-sensitivity categories barely react to weather,PASS,0.0263,0.2,|within-month corr| < 0.2,
+weather,temperature realistic for Germany,PASS,0.0,0.0,"share outside [-10.0, 35.0] C < 0.1%",range -10.0 .. 27.5 C
+weather,weather covers 12 states x every day,PASS,11304.0,11304.0,no gaps,
+weather,more rainy days in autumn than spring,PASS,0.1652,0.0,autumn - spring > 0,
+inventory,stockout rate baby_care,PASS,0.0213,0.05,2%-8% of open days,
+inventory,stockout rate hair_body_care,PASS,0.0238,0.05,2%-8% of open days,
+inventory,stockout rate skin_care_cosmetics,PASS,0.0234,0.05,2%-8% of open days,
+inventory,stockout rate household_cleaning,PASS,0.0237,0.05,2%-8% of open days,
+inventory,stockout rate food_drinks,PASS,0.0265,0.05,2%-8% of open days,
+inventory,stockout rate health_vitamins,WARN,0.015,0.05,2%-8% of open days,
+inventory,lost sales share (units),PASS,0.015,0.02,0.2%-5% of demand lost to stockouts,
+inventory,stock never negative,PASS,0.0,0.0,share = 0,
+inventory,median stock cover (days of demand),PASS,4.2348,14.0,3-30 days (lead time + 7 days + safety stock),
+price,discount_pct inside the range of its promo_sensitivity,PASS,0.0,0.0,"high 20-30, medium 10-20, low 5-10",
+price,no discount on non-promo days,PASS,0.0,0.0,share = 0,
+price,negative price elasticity in every category,PASS,-1.8174,-2.0,elasticity between -6 and -0.5 (typical FMCG promo),
+price,deeper discount -> more units (within promo days),WARN,-0.001,0.05,"corr(discount_pct, uplift) > 0.05 in every category",WARN = discount depth is random and does not drive demand

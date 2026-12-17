@@ -67,7 +67,7 @@ Success is evaluated across both **business/inventory outcomes** (what the store
 
 The KPI tree connects top-level retail profitability to operational inventory drivers and the daily/weekly leading indicators controlled by our forecasting and replenishment pipeline.
 
-![KPI Tree](figures/kpi_tree.png)
+![KPI Tree](../reports/figures/business_kpi_tree.png)
 
 - **Level 1 — Business Outcome:** **Category Inventory Profitability** (Gross Margin Earned − Lost Margin from Stockouts − Holding & Expiry Costs).
 - **Level 2 — Operational Drivers:**
@@ -113,9 +113,9 @@ In **Module 5 (Model Development)** and **Module 6 (Deployment)**, the ML foreca
 
 | CRISP-DM Phase | Project Module(s) | Key Deliverables & Activities |
 |:---|:---|:---|
-| **1. Business Understanding** | **Module 1** *(Part 1)* | Define replenishment decision, stakeholders, KPI formulas/targets, 3-level KPI tree, reorder rule, and project assumptions (`docs/BUSINESS_UNDERSTANDING.md`, `docs/figures/kpi_tree.png`). |
-| **2. Data Understanding** | **Module 1** *(Part 2)* & **Module 2** | Combine Kaggle Rossmann base data with synthetic categories, weather, suppliers, and inventory (`data_generation/`, `docs/DATA_DICTIONARY.md`); run 7-step EDA, STL decomposition, ACF/PACF, and synthetic realism checks (`eda/`). |
-| **3. Data Preparation** | **Module 3** & **Module 4** | Audit 7 data-quality dimensions, clean Kaggle & injected synthetic errors, address stockout censoring, and record `cleaning_log.csv` (`cleaning/`); engineer calendar, promo, lag (7/14/28/364), rolling, and weather features with chronological train/val splits. |
+| **1. Business Understanding** | **Module 1** *(Part 1)* | Define replenishment decision, stakeholders, KPI formulas/targets, 3-level KPI tree, reorder rule, and project assumptions (`docs/BUSINESS_UNDERSTANDING.md`, `reports/figures/business_kpi_tree.png`). |
+| **2. Data Understanding** | **Module 1** *(Part 2)* & **Module 2** | Combine Kaggle Rossmann base data with synthetic categories, weather, suppliers, and inventory (`retail_demand/data/`, `docs/DATA_DICTIONARY.md`); run 7-step EDA, STL decomposition, ACF/PACF, and synthetic realism checks (`retail_demand/eda/`). |
+| **3. Data Preparation** | **Module 3** & **Module 4** | Audit 7 data-quality dimensions, clean Kaggle & injected synthetic errors, address stockout censoring, and record `cleaning_log.csv` (`retail_demand/data/clean_*.py`); engineer calendar, promo, lag (7/14/28/364), rolling, and weather features with chronological train/val splits. |
 | **4. Modeling** | **Module 5** *(Part 1)* | Train and compare classical time-series baselines (ARIMA/SARIMA, Exponential Smoothing) against ML models (LightGBM/XGBoost with lag features, or Prophet); produce prediction intervals for safety stock. |
 | **5. Evaluation** | **Module 5** *(Part 2)* | Evaluate models via rolling-origin / walk-forward backtesting on MAE, RMSE, and MAPE; verify prediction-interval coverage and simulate downstream business impact (stockout rate, fill rate, holding cost). |
 | **6. Deployment** *(+ Monitoring & Handover)* | **Module 6**, **Module 7**, & **Module 8** | Package selected model as a FastAPI endpoint + Streamlit replenishment dashboard deployed on cloud free tier (Module 6); monitor live actual vs. predicted error and data drift with Evidently and define retraining triggers (Module 7); deliver final report, slides, and live demo (Module 8). |

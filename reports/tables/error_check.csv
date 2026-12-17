@@ -1,0 +1,6 @@
+error_type,injected,found,fixed,quarantined,left_after,match
+duplicate_row,1000,1000,1000,0,0,True
+category_label,2000,2000,2000,0,0,True
+missing_day,500,500,500,0,0,True
+missing_discount,1000,1000,1000,0,0,True
+negative_units,200,200,200,0,0,True

@@ -1,0 +1,1 @@
+store,date,state,category_id,open,promo,discount_pct,demand_eur,units_demand,stock_start,units_delivered,units_sold,stock_end,is_stockout,temp_c,rain_mm,is_rainy,label_fixed,reason,discount_imputed,units_sold_fixed

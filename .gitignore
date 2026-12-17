@@ -5,7 +5,9 @@ __pycache__/
 .DS_Store
 .venv/
 
-eda/.mock_upstream/
-eda/_dryrun/
-eda/REALISM_REPORT_checks.csv
-eda/REALISM_REPORT_quality.csv
+tests/
+data/interim/*.parquet
+data/processed/*.parquet
+models/
+reports/tables/*.parquet
+reports/monitoring/tmp/

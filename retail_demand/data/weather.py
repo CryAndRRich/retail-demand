@@ -1,54 +1,29 @@
-"""Member 1 - generate daily weather for the 12 German states (2013-01-01 to 2015-07-31).
-
-For every state in data/raw/store_states.csv and every calendar day in train.csv:
-  temp_c   = yearly seasonal curve (cold in Jan, warm in Jul) + state climate offset
-             + AR(1) synoptic & local weather noise, realistic for Germany (-10 to 35 C)
-  rain_mm  = daily rainfall with higher rainy-day probability in autumn (Sep-Nov)
-  is_rainy = 1 when rain_mm > 1.0 else 0
-
-Run from the repo root:  python data_generation/weather.py
-"""
-from pathlib import Path
-
+# Owner: Ngoc
 import numpy as np
 import pandas as pd
 
-SEED = 42
-ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
-OUT = ROOT / "data" / "synthetic"
-FIG = ROOT / "data_generation" / "figures"
+from retail_demand.config import DATE_END, DATE_START, FIGURES, RAW, SEED, WEATHER_COLS
+from retail_demand.config import INTERIM as OUT
 
-DATE_START = "2013-01-01"
-DATE_END = "2015-07-31"
-WEATHER_COLS = ["state", "date", "temp_c", "rain_mm", "is_rainy"]
 
-# Baseline German climate parameters (approximate DWD 1991-2020 normals)
-BASE_TEMP_MEAN_C = 9.5       # annual mean temperature in Germany (C)
-BASE_TEMP_AMP_C = 9.5        # seasonal half-range (~0 C in Jan, ~19 C in Jul)
-TEMP_PEAK_DOY = 196          # mid-July (July 15) warmest day of year
-TEMP_CLIP = (-10.0, 35.0)    # realistic German daily-mean temperature bounds
+BASE_TEMP_MEAN_C = 9.5
+BASE_TEMP_AMP_C = 9.5
+TEMP_PEAK_DOY = 196
+TEMP_CLIP = (-10.0, 35.0)
 
-# AR(1) persistence for realistic multi-day heatwaves and cold fronts
-SYNOPTIC_PHI = 0.72          # shared Germany-wide weather persistence
-SYNOPTIC_SIGMA = 2.0         # daily innovation std (C)
-LOCAL_PHI = 0.60             # state-specific weather persistence
-LOCAL_SIGMA = 1.0            # daily innovation std (C)
+SYNOPTIC_PHI = 0.72
+SYNOPTIC_SIGMA = 2.0
+LOCAL_PHI = 0.60
+LOCAL_SIGMA = 1.0
 
-# Rainfall parameters: more rainy days in autumn (peak around Nov 1)
-BASE_RAIN_PROB = 0.39        # annual average rainy-day probability
-RAIN_SEASON_AMP = 0.10       # autumn peak ~0.49, spring trough ~0.29
-RAIN_PEAK_DOY = 305          # Nov 1 (peak autumn wetness)
-TRACE_RAIN_PROB = 0.15       # chance of light drizzle (0.1-0.9 mm) on dry days
-RAIN_GAMMA_SHAPE = 1.3       # right-skewed rainfall intensity on rainy days
-RAIN_GAMMA_SCALE = 4.5       # mean rainy-day intensity ~ 1.1 + 5.85 = 7.0 mm
+BASE_RAIN_PROB = 0.39
+RAIN_SEASON_AMP = 0.10
+RAIN_PEAK_DOY = 305
+TRACE_RAIN_PROB = 0.15
+RAIN_GAMMA_SHAPE = 1.3
+RAIN_GAMMA_SCALE = 4.5
 RAIN_MAX_MM = 60.0
 
-# Regional climate offsets per German state:
-#   state: (mean_temp_offset_c, amplitude_offset_c, rain_prob_offset)
-# Maritime north (SH, HH, HB,NI): slightly cooler/milder swing, wetter
-# Southwest/Rhine (BW, RP, HE, NW): slightly warmer
-# Continental east & alpine south (BY, SN, TH, ST, BE): larger seasonal swing
 STATE_CLIMATE = {
     "BE": (+0.2, +0.6, -0.04),
     "BW": (+0.8, +0.3, -0.02),
@@ -66,10 +41,8 @@ STATE_CLIMATE = {
 
 
 def ar1_series(rng: np.random.Generator, n: int, phi: float, sigma: float) -> np.ndarray:
-    """Zero-mean stationary AR(1) process."""
     eps = rng.normal(0.0, sigma, size=n)
     x = np.empty(n, dtype=np.float64)
-    # Start from stationary distribution
     x[0] = rng.normal(0.0, sigma / np.sqrt(1.0 - phi ** 2))
     for t in range(1, n):
         x[t] = phi * x[t - 1] + eps[t]
@@ -77,7 +50,6 @@ def ar1_series(rng: np.random.Generator, n: int, phi: float, sigma: float) -> np
 
 
 def build() -> pd.DataFrame:
-    """Generate daily weather for all 12 states over 2013-01-01 to 2015-07-31."""
     rng = np.random.default_rng(SEED)
 
     store_states = pd.read_csv(RAW / "store_states.csv")
@@ -86,7 +58,6 @@ def build() -> pd.DataFrame:
     n_days = len(dates)
     doy = dates.dayofyear.to_numpy()
 
-    # Shared Germany-wide synoptic temperature anomaly so states co-move realistically
     synoptic_temp = ar1_series(rng, n_days, SYNOPTIC_PHI, SYNOPTIC_SIGMA)
     date_str = dates.strftime("%Y-%m-%d").to_numpy()
 
@@ -94,7 +65,6 @@ def build() -> pd.DataFrame:
     for state in states:
         t_off, amp_off, r_off = STATE_CLIMATE[state]
 
-        # Temperature: seasonal cosine curve + regional offset + synoptic + local AR(1) noise
         seasonal = (
             (BASE_TEMP_MEAN_C + t_off)
             + (BASE_TEMP_AMP_C + amp_off) * np.cos(2.0 * np.pi * (doy - TEMP_PEAK_DOY) / 365.25)
@@ -102,7 +72,6 @@ def build() -> pd.DataFrame:
         local_temp = ar1_series(rng, n_days, LOCAL_PHI, LOCAL_SIGMA)
         temp_c = np.clip(seasonal + synoptic_temp + local_temp, *TEMP_CLIP).round(1)
 
-        # Rainfall: higher probability of rainy days in autumn (Sep-Nov)
         p_rain = np.clip(
             BASE_RAIN_PROB
             + RAIN_SEASON_AMP * np.cos(2.0 * np.pi * (doy - RAIN_PEAK_DOY) / 365.25)
@@ -134,7 +103,6 @@ def build() -> pd.DataFrame:
 
 
 def check(df: pd.DataFrame) -> None:
-    """Validate weather_daily.parquet against WORK_SPLIT rules."""
     store_states = pd.read_csv(RAW / "store_states.csv")
     expected_states = sorted(store_states["State"].dropna().unique().tolist())
     expected_dates = pd.date_range(DATE_START, DATE_END, freq="D")
@@ -149,13 +117,11 @@ def check(df: pd.DataFrame) -> None:
     assert dt.min() == expected_dates.min() and dt.max() == expected_dates.max(), "date range mismatch"
     assert df.groupby("state")["date"].nunique().eq(len(expected_dates)).all(), "date gaps in state"
 
-    # Realistic German temperatures
     assert df["temp_c"].between(TEMP_CLIP[0], TEMP_CLIP[1]).all(), "temp_c out of realistic range"
     monthly_temp = df.groupby(dt.dt.month)["temp_c"].mean()
     assert monthly_temp[7] - monthly_temp[1] > 14.0, "weak winter-to-summer swing"
     assert df.groupby("state")["temp_c"].mean().nunique() > 1, "no state differences"
 
-    # Rainfall and is_rainy consistency
     assert (df["rain_mm"] >= 0).all(), "negative rainfall"
     assert (df["is_rainy"] == (df["rain_mm"] > 1.0).astype(int)).all(), "is_rainy rule broken"
     monthly_rain = df.groupby(dt.dt.month)["is_rainy"].mean()
@@ -174,16 +140,14 @@ def check(df: pd.DataFrame) -> None:
 
 
 def make_plots(df: pd.DataFrame) -> None:
-    """Create 2 weather check plots in data_generation/figures/."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    FIG.mkdir(parents=True, exist_ok=True)
+    FIGURES.mkdir(parents=True, exist_ok=True)
     d = df.assign(dt=pd.to_datetime(df["date"]))
     d["month"] = d["dt"].dt.month
 
-    # Figure 9: Temperature time series & regional seasonal comparison
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
     daily = d.groupby("dt")["temp_c"].agg(["mean", "min", "max"])
     axes[0].fill_between(daily.index, daily["min"], daily["max"], color="#8ecae6", alpha=0.45,
@@ -221,10 +185,9 @@ def make_plots(df: pd.DataFrame) -> None:
     axes[1].legend(fontsize=8)
     axes[1].grid(axis="y", alpha=0.25)
     fig.tight_layout()
-    fig.savefig(FIG / "fig9_weather_temperature.png", dpi=120)
+    fig.savefig(FIGURES / "data_09_weather_temperature.png", dpi=120)
     plt.close(fig)
 
-    # Figure 10: Rainfall seasonality (autumn peak) & state climate summary
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
     m_rain = d.groupby("month")["is_rainy"].mean().reindex(months) * 100
     colors = [
@@ -265,7 +228,7 @@ def make_plots(df: pd.DataFrame) -> None:
     )
     axes[1].grid(alpha=0.25)
     fig.tight_layout()
-    fig.savefig(FIG / "fig10_weather_rainfall.png", dpi=120)
+    fig.savefig(FIGURES / "data_10_weather_rainfall.png", dpi=120)
     plt.close(fig)
 
 

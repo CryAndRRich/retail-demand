@@ -1,0 +1,12 @@
+# Render blueprint for the forecast API (free web service). Dashboard: Streamlit Community Cloud.
+services:
+  - type: web
+    name: retail-demand-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r app/requirements.txt
+    startCommand: uvicorn app.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9

@@ -1,0 +1,22 @@
+{
+  "tests": [
+    {
+      "test": "Count of Drifted Columns: Less 0.500",
+      "status": "FAIL"
+    },
+    {
+      "test": "Mean Absolute Error: Less or Equal 33.709",
+      "status": "SUCCESS"
+    }
+  ],
+  "drift_score": {
+    "lag_14": 0.098,
+    "lag_28": 0.079,
+    "roll_mean_28": 0.132,
+    "roll_mean_91": 0.057,
+    "dow_mean_8w": 0.055,
+    "promo": 0.298,
+    "discount_pct": 0.728,
+    "promo_ratio_91": 0.025
+  }
+}

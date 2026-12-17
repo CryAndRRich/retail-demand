@@ -14,6 +14,17 @@ This covers the first checkpoint: **data generation + EDA + cleaning**.
 | 4 | Duc | duc.lm2416677@sis.hust.edu.vn | EDA + realism check | 2 |
 | 5 | Hieu | hieu.pt2416691@sis.hust.edu.vn | Data quality + cleaning | 3 |
 
+**Code owners (all modules).** Paths are inside `retail_demand/` unless they start with `app/` or `notebooks/`.
+
+| Member | Files |
+|:---|:---|
+| Ngoc | data/weather.py, modeling/metrics.py, modeling/backtest.py, modeling/intervals.py |
+| Duong | data/products.py, modeling/classical.py, inventory.py, notebooks/inventory.ipynb |
+| Hai | data/supply_chain.py, data/merge.py, monitoring.py, app/api.py, app/forecast.py, app/build_assets.py, notebooks/monitoring.ipynb |
+| Duc | eda/kaggle.py, eda/realism.py, plots.py, notebooks/eda.ipynb |
+| Hieu | data/clean_kaggle.py, data/clean_synthetic.py, features.py, modeling/lgbm.py, modeling/predict.py, notebooks/cleaning.ipynb, notebooks/features.ipynb |
+| Shared | config.py (all 5), run_pipeline.py (Hai, Hieu), app/dashboard.py (Hai, Duc), notebooks/modeling.ipynb (Ngoc, Hieu, Duong) |
+
 ---
 
 ## Repo layout
@@ -22,16 +33,18 @@ All paths in this file are relative to the repo root.
 
 ```
 retail-demand/
-├── README.md
-├── requirements.txt
-├── docs/               WORK_SPLIT.md, BUSINESS_UNDERSTANDING.md, DATA_DICTIONARY.md, figures/
+├── README.md, requirements.txt, run_pipeline.py
 ├── data/
 │   ├── raw/            Kaggle files + store_states.csv (never edit)
-│   ├── synthetic/      generated data
-│   └── processed/      cleaned data
-├── data_generation/    Members 1, 2, 3
-├── eda/                Member 4
-└── cleaning/           Member 5
+│   ├── interim/        generated synthetic data
+│   └── processed/      cleaned data and model features
+├── docs/               WORK_SPLIT.md, BUSINESS_UNDERSTANDING.md, DATA_DICTIONARY.md
+├── notebooks/          one notebook per stage, lowercase names
+├── reports/            figures/, tables/, monitoring/
+├── models/             trained model
+├── app/                API and dashboard
+└── retail_demand/      all code: data/ (Members 1, 2, 3, 5), eda/ (Member 4), features.py,
+                        modeling/, inventory.py, monitoring.py
 ```
 
 **Files in `data/raw/`**
@@ -49,7 +62,7 @@ retail-demand/
 - Never edit files in `data/raw/`
 - Column names in `snake_case`, dates as `YYYY-MM-DD`, random seed `42`
 - Scripts and notebooks must run from top to bottom without errors
-- Each folder has a `README.md` in simple English: objective, data, results with numbers, decisions
+- One `README.md` for the whole repo, in simple English: objective, data, results with numbers, decisions
 - All code is written by the team. No AutoML or no-code tools
 - Work on branch `curr`. Only edit your own files to avoid merge conflicts
 
@@ -114,16 +127,16 @@ Member 3 adds these errors. Member 5 must find and fix them.
 
 | File | Owner | Columns |
 |:---|:---:|:---|
-| `data/synthetic/category_master.csv` | 2 | The categories table above |
-| `data/synthetic/sales_category_daily.parquet` | 2 | store, date, open, category_id, promo, discount_pct, demand_eur, units_demand |
-| `data/synthetic/weather_daily.parquet` | 1 | state, date, temp_c, rain_mm, is_rainy |
-| `data/synthetic/supplier.csv` | 3 | supplier_id, category_id, lead_time_mean_days, lead_time_std_days, late_delivery_prob |
-| `data/synthetic/inventory_daily.parquet` | 3 | store, date, category_id, stock_start, units_delivered, units_demand, units_sold, stock_end, is_stockout |
-| `data/synthetic/sales_synthetic_raw.parquet` | 3 | All columns of the sales, inventory and weather files joined on store / date / category / state, with the errors added |
-| `data/synthetic/injected_errors.csv` | 3 | error_type, rows_affected, description |
+| `data/interim/category_master.csv` | 2 | The categories table above |
+| `data/interim/sales_category_daily.parquet` | 2 | store, date, open, category_id, promo, discount_pct, demand_eur, units_demand |
+| `data/interim/weather_daily.parquet` | 1 | state, date, temp_c, rain_mm, is_rainy |
+| `data/interim/supplier.csv` | 3 | supplier_id, category_id, lead_time_mean_days, lead_time_std_days, late_delivery_prob |
+| `data/interim/inventory_daily.parquet` | 3 | store, date, category_id, stock_start, units_delivered, units_demand, units_sold, stock_end, is_stockout |
+| `data/interim/sales_synthetic_raw.parquet` | 3 | All columns of the sales, inventory and weather files joined on store / date / category / state, with the errors added |
+| `data/interim/injected_errors.csv` | 3 | error_type, rows_affected, description |
 | `data/processed/rossmann_clean.parquet` | 5 | Clean Kaggle sales joined with store info |
 | `data/processed/sales_clean.parquet` | 5 | Clean version of `sales_synthetic_raw.parquet` |
-| `data/processed/cleaning_log.csv` | 5 | step, problem, rule, rows_affected, value_before, value_after, reason |
+| `reports/tables/cleaning_log.csv` | 5 | step, problem, rule, rows_affected, value_before, value_after, reason |
 
 ---
 
@@ -165,10 +178,10 @@ Member 3 adds these errors. Member 5 must find and fix them.
 | File | Content |
 |:---|:---|
 | `docs/BUSINESS_UNDERSTANDING.md` | Problem, users, KPIs, KPI tree, reorder rule, CRISP-DM table, assumptions |
-| `docs/figures/kpi_tree.png` | KPI tree picture |
-| `data_generation/weather.py` | Weather generator |
-| `data/synthetic/weather_daily.parquet` | state, date, temp_c, rain_mm, is_rainy |
-| Weather section in `data_generation/README.md` | Rules, the reason for each, 1–2 check plots |
+| `reports/figures/business_kpi_tree.png` | KPI tree picture |
+| `retail_demand/data/weather.py` | Weather generator |
+| `data/interim/weather_daily.parquet` | state, date, temp_c, rain_mm, is_rainy |
+| Weather section in `README.md` | Rules, the reason for each, 1–2 check plots |
 
 **Hand-off:** `weather_daily.parquet` → Member 3 (merge) and Member 4 (weather effect)
 
@@ -218,11 +231,11 @@ Member 3 adds these errors. Member 5 must find and fix them.
 
 | File | Content |
 |:---|:---|
-| `data_generation/products.py` | Code for tasks 1–4 |
-| `data/synthetic/category_master.csv` | Categories table |
-| `data/synthetic/sales_category_daily.parquet` | store, date, open, category_id, promo, discount_pct, demand_eur, units_demand |
+| `retail_demand/data/products.py` | Code for tasks 1–4 |
+| `data/interim/category_master.csv` | Categories table |
+| `data/interim/sales_category_daily.parquet` | store, date, open, category_id, promo, discount_pct, demand_eur, units_demand |
 | `docs/DATA_DICTIONARY.md` | Every synthetic column (final check by Member 2) |
-| Products section in `data_generation/README.md` | Rules, the reason for each, check plots |
+| Products section in `README.md` | Rules, the reason for each, check plots |
 
 **Hand-off:** `sales_category_daily.parquet` → Member 3 (stock simulation and merge)
 
@@ -242,8 +255,8 @@ Member 3 adds these errors. Member 5 must find and fix them.
 | What | Where |
 |:---|:---|
 | Stock rule, lead times, error list, file formats | Fixed settings above |
-| Category sales | `data/synthetic/sales_category_daily.parquet` (Member 2). Until it arrives, build with a fake sample |
-| Weather | `data/synthetic/weather_daily.parquet` (Member 1). Until it arrives, build with a fake sample |
+| Category sales | `data/interim/sales_category_daily.parquet` (Member 2). Until it arrives, build with a fake sample |
+| Weather | `data/interim/weather_daily.parquet` (Member 1). Until it arrives, build with a fake sample |
 | Store → state | `data/raw/store_states.csv` |
 
 **Tasks**
@@ -267,13 +280,13 @@ Member 3 adds these errors. Member 5 must find and fix them.
 | File | Content |
 |:---|:---|
 | `README.md`, `requirements.txt` | Repo front page and package list |
-| `data_generation/supply_chain.py` | Supplier table and stock simulation |
-| `data_generation/merge.py` | Merge and error injection |
-| `data/synthetic/supplier.csv` | supplier_id, category_id, lead_time_mean_days, lead_time_std_days, late_delivery_prob |
-| `data/synthetic/inventory_daily.parquet` | store, date, category_id, stock_start, units_delivered, units_demand, units_sold, stock_end, is_stockout |
-| `data/synthetic/sales_synthetic_raw.parquet` | Final synthetic table with errors (the file Member 5 cleans) |
-| `data/synthetic/injected_errors.csv` | List of added errors |
-| Supply-chain section in `data_generation/README.md` | Rules, the reason for each, stockout rate per category |
+| `retail_demand/data/supply_chain.py` | Supplier table and stock simulation |
+| `retail_demand/data/merge.py` | Merge and error injection |
+| `data/interim/supplier.csv` | supplier_id, category_id, lead_time_mean_days, lead_time_std_days, late_delivery_prob |
+| `data/interim/inventory_daily.parquet` | store, date, category_id, stock_start, units_delivered, units_demand, units_sold, stock_end, is_stockout |
+| `data/interim/sales_synthetic_raw.parquet` | Final synthetic table with errors (the file Member 5 cleans) |
+| `data/interim/injected_errors.csv` | List of added errors |
+| Supply-chain section in `README.md` | Rules, the reason for each, stockout rate per category |
 
 **Hand-off:**
 - `sales_synthetic_raw.parquet` → Members 4 and 5
@@ -295,7 +308,7 @@ Member 3 adds these errors. Member 5 must find and fix them.
 | What | Where |
 |:---|:---|
 | Kaggle data | `data/raw/train.csv`, `data/raw/store.csv`, `data/raw/store_states.csv` |
-| Synthetic data (part B) | `data/synthetic/sales_synthetic_raw.parquet`. Until it arrives, build the checks with a fake sample |
+| Synthetic data (part B) | `data/interim/sales_synthetic_raw.parquet`. Until it arrives, build the checks with a fake sample |
 | Categories table | Fixed settings above |
 
 **Tasks** (follow the 7-step EDA process from lecture 3.2)
@@ -327,9 +340,9 @@ Member 3 adds these errors. Member 5 must find and fix them.
 
 | File | Content |
 |:---|:---|
-| `eda/EDA.ipynb` | Parts A and B |
-| `eda/figures/` | All plots, numbered (`fig1_...png`) |
-| `eda/README.md` | Questions, key results with numbers, realism check, findings list |
+| `notebooks/eda.ipynb` | Parts A and B |
+| `reports/figures/` | All plots, numbered (`eda_01_...png`) |
+| `README.md` | Questions, key results with numbers, realism check, findings list |
 
 The findings list must have: facts (with numbers), data problems found, what each means for the business, and feature ideas.
 
@@ -356,7 +369,7 @@ The findings list must have: facts (with numbers), data problems found, what eac
 | What | Where |
 |:---|:---|
 | Kaggle data | `data/raw/train.csv`, `data/raw/test.csv`, `data/raw/store.csv` |
-| Synthetic data (part B) | `data/synthetic/sales_synthetic_raw.parquet`. Until it arrives, build the cleaning code with a fake sample that has the same errors |
+| Synthetic data (part B) | `data/interim/sales_synthetic_raw.parquet`. Until it arrives, build the cleaning code with a fake sample that has the same errors |
 | Error list | Fixed settings above |
 
 **Tasks**
@@ -400,12 +413,12 @@ The findings list must have: facts (with numbers), data problems found, what eac
 
 | File | Content |
 |:---|:---|
-| `cleaning/Cleaning.ipynb` | Parts A and B |
-| `cleaning/figures/` | Quality and before/after charts |
-| `cleaning/README.md` | Quality results, a table of decisions with the reason for each, feature ideas for Module 4 |
+| `notebooks/cleaning.ipynb` | Parts A and B |
+| `reports/figures/` | Quality and before/after charts |
+| `README.md` | Quality results, a table of decisions with the reason for each, feature ideas for Module 4 |
 | `data/processed/rossmann_clean.parquet` | Clean Kaggle sales joined with store info |
 | `data/processed/sales_clean.parquet` | Clean version of `sales_synthetic_raw.parquet` |
-| `data/processed/cleaning_log.csv` | step, problem, rule, rows_affected, value_before, value_after, reason |
+| `reports/tables/cleaning_log.csv` | step, problem, rule, rows_affected, value_before, value_after, reason |
 
 **Hand-off:** clean files → whole team (Module 4)
 
@@ -419,11 +432,11 @@ The findings list must have: facts (with numbers), data problems found, what eac
 
 ## Checkpoint 1 checklist
 
-- [ ] `docs/BUSINESS_UNDERSTANDING.md` + `docs/figures/kpi_tree.png`
+- [ ] `docs/BUSINESS_UNDERSTANDING.md` + `reports/figures/business_kpi_tree.png`
 - [ ] `docs/DATA_DICTIONARY.md` (every synthetic column)
-- [ ] `data_generation/`: 4 scripts + README; all files in `data/synthetic/`
-- [ ] `eda/`: notebook + README (incl. decomposition, ACF, realism check)
-- [ ] `cleaning/`: notebook + README; all files in `data/processed/`
+- [ ] `retail_demand/data/`: 4 scripts; all files in `data/interim/`
+- [ ] `retail_demand/eda/` + `notebooks/eda.ipynb` (incl. decomposition, ACF, realism check)
+- [ ] `retail_demand/data/clean_*.py` + `notebooks/cleaning.ipynb`; all files in `data/processed/`
 - [ ] Everything pushed to branch `curr`
 
 ## Later phases (planned roles)

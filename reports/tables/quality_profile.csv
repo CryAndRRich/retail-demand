@@ -1,0 +1,8 @@
+dimension,check,issues_before,issues_after
+accuracy,"closed with Sales > 0, open with Sales = 0 not flagged, DayOfWeek != Date",54,0
+completeness,empty CompetitionDistance (stores) + empty test Open (rows),14,0
+consistency,"StateHoliday stored as number, 'Sept' spelling",131178,0
+timeliness,"store-days missing in 2013-01-01..2015-07-31 (audited, not filled)",33121,33121
+validity,"CompetitionOpenSinceYear 1900/1961, Open not 0/1, StateHoliday not 0/a/b/c",2,0
+uniqueness,"duplicate (store, date) or store keys",0,0
+integrity,train/test stores without store info or state,0,0

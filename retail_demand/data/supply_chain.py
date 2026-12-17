@@ -1,39 +1,15 @@
-"""Member 3 - supplier table and daily stock simulation.
-
-Stock rule (docs/WORK_SPLIT.md, "Simulation rule for stock"):
-  start stock = 14 days of average demand
-  every Monday, order up to: expected demand over (lead time + 7 days) + safety stock
-    expected demand = average daily demand of the last 28 days
-    safety stock    = 1.65 x std of daily demand over the last 28 days x sqrt(lead time)
-  real lead time = lead_time_mean_days +/- 1 day, 5% of orders arrive 3 days late
-  when stock < demand: units_sold = stock and is_stockout = 1
-
-Run from the repo root:  python data_generation/supply_chain.py
-"""
-from pathlib import Path
-
+# Owner: Hai
 import numpy as np
 import pandas as pd
 
-SEED = 42
-ROOT = Path(__file__).resolve().parents[1]
-SYN = ROOT / "data" / "synthetic"
-FIG = ROOT / "data_generation" / "figures"
+from retail_demand.config import (FIGURES, HISTORY_DAYS, INTERIM, INVENTORY_COLS, LATE_DAYS, LATE_PROB,
+                                  LEAD_JITTER, REVIEW_DAYS, SEED, Z)
 
-REVIEW_DAYS = 7          # order every Monday
-HISTORY_DAYS = 28        # window for expected demand and its std
-START_COVER_DAYS = 14    # start stock = 14 days of average demand
-Z = 1.65                 # 95% service level
-LEAD_JITTER = 1          # real lead time = mean - 1, mean or mean + 1 (equal chance)
-LATE_PROB = 0.05         # share of orders that arrive late
-LATE_DAYS = 3
 
-INVENTORY_COLS = ["store", "date", "category_id", "stock_start", "units_delivered",
-                  "units_demand", "units_sold", "stock_end", "is_stockout"]
+START_COVER_DAYS = 14
 
 
 def make_supplier(category_master: pd.DataFrame) -> pd.DataFrame:
-    """One supplier per category. The std is the std of the +/- 1 day jitter."""
     cm = category_master.reset_index(drop=True)
     jitter = np.arange(-LEAD_JITTER, LEAD_JITTER + 1)
     return pd.DataFrame({
@@ -46,17 +22,6 @@ def make_supplier(category_master: pd.DataFrame) -> pd.DataFrame:
 
 
 def simulate_stock(sales: pd.DataFrame, lead_time_mean: dict, seed: int = SEED) -> pd.DataFrame:
-    """Apply the stock rule to every store x category series.
-
-    `sales` needs store, date, category_id, units_demand (and `open` if available).
-    Returns one inventory row per input row, in the same order.
-
-    Order of events on a day: stock_start (morning) + units_delivered -> sell -> stock_end.
-    Orders are placed at the end of Monday and arrive on the morning of Monday + lead time.
-    A delivery that falls on a closed day or on a day without records arrives on the
-    next open day. Days without records (180 stores have none in 2014-H2) have no
-    demand and no orders, and they are left out of the 28-day window.
-    """
     rng = np.random.default_rng(seed)
     dates = pd.to_datetime(sales["date"])
     start = dates.min()
@@ -77,7 +42,6 @@ def simulate_stock(sales: pd.DataFrame, lead_time_mean: dict, seed: int = SEED) 
     if "open" in sales.columns:
         can_receive[s_idx, d_idx] = sales["open"].to_numpy() == 1
 
-    # next day (>= d) on which the store is open; n_d means "after the end"
     next_open = np.full((n_s, n_d + 1), n_d)
     for d in range(n_d - 1, -1, -1):
         next_open[:, d] = np.where(can_receive[:, d], d, next_open[:, d + 1])
@@ -86,7 +50,7 @@ def simulate_stock(sales: pd.DataFrame, lead_time_mean: dict, seed: int = SEED) 
     first = demand[:, :HISTORY_DAYS]
     stock = np.ceil(START_COVER_DAYS * np.nan_to_num(np.nanmean(
         np.where(np.isnan(first).all(axis=1, keepdims=True), 0, first), axis=1)))
-    pipeline = np.zeros((n_s, n_d + 1))        # units arriving on each day (last = never)
+    pipeline = np.zeros((n_s, n_d + 1))
     out = {k: np.zeros((n_s, n_d)) for k in ("stock_start", "units_delivered", "units_sold",
                                              "stock_end")}
     rows = np.arange(n_s)
@@ -133,7 +97,6 @@ def simulate_stock(sales: pd.DataFrame, lead_time_mean: dict, seed: int = SEED) 
 
 
 def check_inventory(inv: pd.DataFrame) -> None:
-    """Raises AssertionError if the stock rule is broken."""
     assert (inv[["stock_start", "units_delivered", "units_sold", "stock_end"]] >= 0).all().all(), \
         "negative stock"
     assert (inv["stock_start"] + inv["units_delivered"] - inv["units_sold"]
@@ -147,32 +110,7 @@ def check_inventory(inv: pd.DataFrame) -> None:
     assert (nxt.dropna() == prev_end.dropna()).all(), "stock_start != previous stock_end"
 
 
-def self_test() -> None:
-    """Fake sample: 2 stores x 2 categories x 70 days, Sundays closed, store 2 has a gap."""
-    rng = np.random.default_rng(0)
-    days = pd.date_range("2013-01-01", periods=70, freq="D")
-    rows = []
-    for store in (1, 2):
-        for cat in ("a", "b"):
-            open_ = (days.dayofweek != 6).astype(int)
-            units = rng.poisson(50, len(days)) * open_
-            rows.append(pd.DataFrame({"store": store, "date": days.strftime("%Y-%m-%d"),
-                                      "category_id": cat, "open": open_,
-                                      "units_demand": units}))
-    fake = pd.concat(rows, ignore_index=True)
-    gap = (fake["store"] == 2) & fake["date"].between("2013-01-20", "2013-02-10")
-    fake = fake[~gap].sort_values(["store", "date", "category_id"], ignore_index=True)
-    inv = simulate_stock(fake, {"a": 2, "b": 6})
-    check_inventory(inv)
-    assert len(inv) == len(fake)
-    assert inv["units_delivered"].sum() > 0, "no deliveries"
-    closed = fake["open"].to_numpy() == 0
-    assert (inv.loc[closed, "units_delivered"] == 0).all(), "delivery on a closed day"
-    print("self test OK on a fake sample:", len(fake), "rows")
-
-
 def stockout_summary(inv: pd.DataFrame, sales: pd.DataFrame) -> pd.DataFrame:
-    """Stockout rate on open days with demand, and the share of units lost, per category."""
     o = inv[(sales["open"].to_numpy() == 1) & (inv["units_demand"] > 0)]
     g = o.groupby("category_id")
     res = pd.DataFrame({
@@ -198,7 +136,7 @@ def make_plots(inv: pd.DataFrame, summary: pd.DataFrame, category_master: pd.Dat
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    FIG.mkdir(parents=True, exist_ok=True)
+    FIGURES.mkdir(parents=True, exist_ok=True)
     one = inv[(inv["store"] == 1) & (inv["category_id"] == "skin_care_cosmetics")].copy()
     one["date"] = pd.to_datetime(one["date"])
     one = one[(one["date"] >= "2014-10-01") & (one["date"] <= "2015-01-31")]
@@ -215,7 +153,7 @@ def make_plots(inv: pd.DataFrame, summary: pd.DataFrame, category_master: pd.Dat
     ax.set_ylim(0, one["stock_end"].max() * 1.2)
     ax.legend(ncol=4, fontsize=8, loc="upper left")
     fig.tight_layout()
-    fig.savefig(FIG / "fig7_stock_example.png", dpi=110)
+    fig.savefig(FIGURES / "data_07_stock_example.png", dpi=110)
     plt.close(fig)
 
     s = summary.drop(index="all").reindex(category_master["category_id"])
@@ -229,23 +167,22 @@ def make_plots(inv: pd.DataFrame, summary: pd.DataFrame, category_master: pd.Dat
     ax.tick_params(axis="x", rotation=20)
     ax.legend(loc="upper right", fontsize=8)
     fig.tight_layout()
-    fig.savefig(FIG / "fig8_stockout_rate.png", dpi=110)
+    fig.savefig(FIGURES / "data_08_stockout_rate.png", dpi=110)
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    self_test()
-    cm = pd.read_csv(SYN / "category_master.csv")
+    cm = pd.read_csv(INTERIM / "category_master.csv")
     supplier = make_supplier(cm)
-    supplier.to_csv(SYN / "supplier.csv", index=False)
+    supplier.to_csv(INTERIM / "supplier.csv", index=False)
 
-    sales = pd.read_parquet(SYN / "sales_category_daily.parquet")
+    sales = pd.read_parquet(INTERIM / "sales_category_daily.parquet")
     inv = simulate_stock(sales, dict(zip(cm["category_id"], cm["lead_time_mean_days"])))
     check_inventory(inv)
-    inv.to_parquet(SYN / "inventory_daily.parquet", index=False)
+    inv.to_parquet(INTERIM / "inventory_daily.parquet", index=False)
 
     summary = stockout_summary(inv, sales)
     pd.set_option("display.width", 120)
     print(summary.round(4))
     make_plots(inv, summary, cm)
-    print("saved", SYN / "supplier.csv", "and", SYN / "inventory_daily.parquet")
+    print("saved", INTERIM / "supplier.csv", "and", INTERIM / "inventory_daily.parquet")
