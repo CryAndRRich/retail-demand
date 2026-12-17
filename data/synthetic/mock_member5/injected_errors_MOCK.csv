@@ -1,6 +1,0 @@
-error_type,rows_affected,description
-duplicate_row,100,MOCK development injection; disjoint source keys; seed 42
-category_label,200,MOCK development injection; disjoint source keys; seed 42
-missing_day,50,MOCK development injection; disjoint source keys; seed 42
-missing_discount,100,MOCK development injection; disjoint source keys; seed 42
-negative_units,20,MOCK development injection; disjoint source keys; seed 42
