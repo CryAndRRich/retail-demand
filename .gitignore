@@ -1,0 +1,27 @@
+# caches and editor files, recreated on every run
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# local environment and secrets
+/.venv/
+.env
+/.streamlit/secrets.toml
+
+# Kaggle files: the competition rules do not allow sharing them
+/data/raw/*
+!/data/raw/store_states.csv
+
+# large tables, rebuilt by run_pipeline.py
+/data/interim/*.parquet
+/data/processed/*.parquet
+/reports/tables/*.parquet
+/reports/monitoring/tmp/
+
+# trained models, rebuilt by run_pipeline.py
+/models/
+
+# tests, kept locally
+/tests/

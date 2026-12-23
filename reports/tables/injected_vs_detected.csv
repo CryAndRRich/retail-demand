@@ -1,0 +1,6 @@
+error_type,injected,detected,status
+duplicate_row,1000,1000,PASS
+category_label,2000,2000,PASS
+missing_day,500,500,PASS
+missing_discount,1000,1000,PASS
+negative_units,200,200,PASS

@@ -1,0 +1,5 @@
+interval,level,coverage
+daily P5-P95,0.9,0.913
+protection-period sum,0.9,0.873
+protection-period sum,0.95,0.941
+protection-period sum,0.99,0.988

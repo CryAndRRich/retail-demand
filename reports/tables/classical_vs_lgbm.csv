@@ -1,0 +1,9 @@
+series,model,n,mae,rmse,mape,wape,bias
+category total,rule_28d,672,36749.157,54773.391,15.794,16.873,0.056
+category total,ets,672,48685.352,81292.128,142.941,22.354,4.171
+category total,sarimax,672,23080.078,35020.583,25.737,10.597,0.126
+category total,lgbm,672,9140.511,14419.089,4.165,4.197,-1.015
+store x category,rule_28d,2750,59.807,88.138,21.616,19.459,0.102
+store x category,ets,2750,52.623,76.896,18.462,17.122,-2.086
+store x category,sarimax,2750,37.69,57.868,13.168,12.263,-1.25
+store x category,lgbm,2750,29.654,46.189,10.22,9.648,-0.999

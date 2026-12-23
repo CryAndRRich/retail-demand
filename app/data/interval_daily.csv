@@ -1,0 +1,13 @@
+category_id,week,lo_p05,hi_p95
+baby_care,1,0.8129,1.2229
+baby_care,2,0.8125,1.2478
+food_drinks,1,0.8165,1.2267
+food_drinks,2,0.8106,1.2412
+hair_body_care,1,0.8192,1.2161
+hair_body_care,2,0.8162,1.2366
+health_vitamins,1,0.8063,1.2294
+health_vitamins,2,0.8005,1.2463
+household_cleaning,1,0.8178,1.226
+household_cleaning,2,0.8172,1.2439
+skin_care_cosmetics,1,0.8222,1.2137
+skin_care_cosmetics,2,0.8213,1.2357

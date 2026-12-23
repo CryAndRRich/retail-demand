@@ -1,0 +1,23 @@
+dataset,dimension,check,rows_affected,pct,status,detail
+store.csv,completeness,missing competition_distance,3,0.269,WARN,
+store.csv,completeness,missing competition_open_since_month/year,354,31.749,WARN,
+store.csv,completeness,Promo2 fields empty when promo2 = 0 (expected),544,48.789,INFO,
+store.csv,consistency,promo2 = 1 but Promo2 fields empty,0,0.0,PASS,
+store.csv,consistency,'Sept' instead of 'Sep' in promo_interval,106,9.507,WARN,
+store.csv,validity,competition_open_since_year < 1990,2,0.179,WARN,"1961, 1900"
+store.csv,uniqueness,duplicate store,0,0.0,PASS,
+store_states.csv,uniqueness,duplicate store,0,0.0,PASS,
+store_states.csv,integrity,stores in store.csv without a state,0,0.0,PASS,
+store_states.csv,validity,number of states != 12,0,0.0,PASS,
+train.csv,completeness,missing values (any column),0,0.0,PASS,
+train.csv,uniqueness,"duplicate (store, date)",0,0.0,PASS,
+train.csv,integrity,store not in store.csv,0,0.0,PASS,
+train.csv,validity,"state_holiday not in {0, a, b, c}",0,0.0,PASS,raw CSV mixes numeric 0 and text '0'; must be read as text
+train.csv,validity,negative sales or customers,0,0.0,PASS,
+train.csv,consistency,day_of_week does not match date,0,0.0,PASS,
+train.csv,consistency,closed (open = 0) but sales > 0,0,0.0,PASS,
+train.csv,consistency,closed days with sales = 0 (not real demand),172817,16.989,INFO,
+train.csv,accuracy,open (open = 1) but sales = 0,54,0.005,WARN,
+train.csv,timeliness,stores with missing dates,181,16.233,WARN,2014-07-01..2014-12-31: 180 stores; 2013-01-01..2013-01-01: 1 stores
+train.csv,timeliness,missing store-days in total,33121,3.153,WARN,
+test.csv,completeness,missing open,11,0.027,WARN,stores 622

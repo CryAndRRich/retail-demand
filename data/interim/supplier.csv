@@ -1,0 +1,7 @@
+supplier_id,category_id,lead_time_mean_days,lead_time_std_days,late_delivery_prob
+SUP01,baby_care,4,0.82,0.05
+SUP02,hair_body_care,3,0.82,0.05
+SUP03,skin_care_cosmetics,5,0.82,0.05
+SUP04,household_cleaning,3,0.82,0.05
+SUP05,food_drinks,2,0.82,0.05
+SUP06,health_vitamins,6,0.82,0.05

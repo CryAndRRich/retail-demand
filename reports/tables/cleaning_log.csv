@@ -1,0 +1,19 @@
+step,problem,rule,rows_affected,value_before,value_after,reason
+A01,StateHoliday mixes number 0 and text '0'; CamelCase names,"cast to text, snake_case",131072,number + text,text 0/a/b/c,one type avoids two '0' categories after encoding
+A02,Date read as text,"parse YYYY-MM-DD, check DayOfWeek",1058297,text,datetime64,needed for time features and splits
+A03,Closed days with Sales = 0,"keep rows, demand_not_observed = 1",172817,172817,172817,"a closed store has no demand; drop from training targets, keep for the calendar"
+A04,Open days with Sales = 0,"keep rows, open_zero_sales = 1",54,54,54,only 54 rows; could be real (e.g. refit); no evidence to delete
+A05,No records 2014-07-01..2014-12-31,"audit (days_missing per store), do not fill",33121,180 stores x 184 days,unchanged,filling would invent sales; lag features must skip the gap
+A06,CompetitionDistance missing,median of stores (2325 m) + flag,3,empty,2325,median is robust to the long tail
+A07,CompetitionOpenSince missing,keep unknown + competition_open_unknown flag,354,empty,empty + flag,an opening date cannot be guessed
+A08,CompetitionOpenSinceYear = 1900 / 1961,set month and year to unknown,2,"{146: 1961, 815: 1900}",unknown (empty),years before the data are not credible
+A09,Promo2 fields empty when Promo2 = 0,keep empty (not applicable),544,empty,empty,"structural missing, not an error"
+A10,'Sept' in PromoInterval,replace with 'Sep',106,Sept,Sep,same month names as Python date formats
+A11,Open missing in test.csv,store majority for same weekday/holiday + open_imputed,11,empty,open = 1 on 11 rows,"uses only past opening pattern, never Sales"
+A12,"Duplicates, domains, joins","assert unique keys, valid values, 1:1 joins",0,1017209,1017209,nothing removed; joins keep the row count
+B01,duplicate_row,drop exact duplicate rows,1000,6103754,6102754,a copy adds no information and would double count demand
+B02,category_label,"strip, lower, spaces/hyphens -> '_'; unknown -> quarantine",2000,24 labels,6 labels,only format differs; no fuzzy mapping between categories
+B03,missing_day,re-insert key; demand = Kaggle Sales - other 5 categories; inventory empty,500,6102754,6103254,exact cross-source repair; 226 promo rows get imputed discount; inventory_missing = 1 rows are kept out of stock targets
+B04,missing_discount,median of same store + category on promo days (fallback category),1000,1000 empty,0 empty,discount is planned per store; stays in the category range
+B05,negative_units,"abs value if stock balance holds, else quarantine",200,200 negative,0 negative,a sign error; the balance proves the true value
+B06,stockout days,keep rows and is_stockout; exclude from training targets later,112877,112877,112877,units_sold is censored on these days; units_demand is the true demand

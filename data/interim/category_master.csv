@@ -1,0 +1,7 @@
+category_id,sales_share,avg_unit_price_eur,shelf_life_days,is_perishable,weather_sensitivity,promo_sensitivity,lead_time_mean_days
+baby_care,0.15,6.0,365,0,low,medium,4
+hair_body_care,0.2,3.5,730,0,low,high,3
+skin_care_cosmetics,0.25,7.0,540,0,high,high,5
+household_cleaning,0.15,3.0,1095,0,low,medium,3
+food_drinks,0.15,2.5,120,1,medium,medium,2
+health_vitamins,0.1,8.0,365,0,high,low,6
