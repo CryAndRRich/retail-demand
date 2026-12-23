@@ -1,8 +1,9 @@
-# Business Analysist
+# Business Analysis
 
 **Forecasts how many units of each product category every store will sell in the next 14 days, and turns the forecast into a weekly order.** A global LightGBM model halves the error of the current 28-day-average rule (WAPE 9.9% vs 20.1%). Ordering from it at a 95% service level cuts stockouts from 1.38% to 1.22% and holding cost by 5%.
 
-Live API: https://retail-demand-api-0ohw.onrender.com/docs
+- Live dashboard: https://retail-demand-introba-group19.streamlit.app
+- Live API: https://retail-demand-api-0ohw.onrender.com/docs
 
 ## Data and layout
 
@@ -32,6 +33,7 @@ retail-demand/
 ├── data/                    raw/, interim/ (synthetic), processed/ (clean tables, features)
 ├── reports/                 figures/, tables/, monitoring/ (Evidently)
 ├── docs/                    business understanding, data dictionary, project brief
+├── assets/                  detailed report and slides (PDF)
 ├── run_pipeline.py          runs every stage in order
 ├── render.yaml              Render blueprint for the API
 ├── requirements.txt         full install; app/requirements.txt is the light one
@@ -197,15 +199,15 @@ Retraining alone is slow to help, because every demand feature is at least 14 da
 
 ## Team
 
-Each code file names its authors in the docstring at the top.
+Group 19. Each code file names its authors in the docstring at the top.
 
-| Member | Main parts |
-|---|---|
-| Ngo Nguyen Ngoc | business understanding, weather data, backtest, intervals, policy page |
-| Tran Mai Duong | data dictionary, category data, classical models, ordering policy, realism checks |
-| Tran Nam Hai | stock simulation, data merge, monitoring, API, store page, deployment |
-| Le Minh Duc | EDA, realism analysis, figures |
-| Pham Trung Hieu | data cleaning, features, LightGBM, overview page |
+| Member | Email | Main parts |
+|---|---|---|
+| Ngo Nguyen Ngoc | ngoc.nn235538@sis.hust.edu.vn | business understanding, weather data, backtest, intervals, policy page |
+| Tran Mai Duong | duong.tm235493@sis.hust.edu.vn | data dictionary, category data, classical models, ordering policy, realism checks |
+| Tran Nam Hai | hai.tn2400103@sis.hust.edu.vn | stock simulation, data merge, monitoring, API, store page, deployment |
+| Le Minh Duc | duc.lm2416677@sis.hust.edu.vn | EDA, realism analysis, figures |
+| Pham Trung Hieu | hieu.pt2416691@sis.hust.edu.vn | data cleaning, features, LightGBM, overview page |
 
 ## Data rules and limitations
 
@@ -218,4 +220,4 @@ Each code file names its authors in the docstring at the top.
 
 ## License
 
-MIT, see `LICENSE`. The Rossmann data is not covered by it and follows the rules of the Kaggle competition.
+MIT, see `LICENSE`.
